@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NP prototypes</title>
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem("themeMode");
+        if (stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- LIBS:START -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" defer></script>
+  <!-- LIBS:END -->
+
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @layer base {
+      *, ::before, ::after { border-color: var(--border); }
+    }
+  </style>
+  <style>[x-cloak] { display: none !important; }</style>
+
+  <!-- THEME:START (generated from theme/tweakcn.css by /apply-theme; do not edit by hand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap">
+  <style type="text/tailwindcss">
+    :root {
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.1450 0 0);
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.1450 0 0);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.1450 0 0);
+      --primary: oklch(0.4985 0.2702 279.4828);
+      --primary-foreground: oklch(0.9850 0 0);
+      --secondary: oklch(0.9700 0 0);
+      --secondary-foreground: oklch(0.2046 0 0);
+      --muted: oklch(0.9700 0 0);
+      --muted-foreground: oklch(0.5560 0 0);
+      --accent: oklch(0.9700 0 0);
+      --accent-foreground: oklch(0.2046 0 0);
+      --destructive: oklch(0.5770 0.2450 27.3250);
+      --destructive-foreground: oklch(1 0 0);
+      --border: oklch(0.9220 0 0);
+      --input: oklch(0.9220 0 0);
+      --ring: oklch(0.7080 0 0);
+      --chart-1: oklch(0.8100 0.1000 252);
+      --chart-2: oklch(0.6200 0.1900 260);
+      --chart-3: oklch(0.5500 0.2200 263);
+      --chart-4: oklch(0.4900 0.2200 264);
+      --chart-5: oklch(0.4200 0.1800 266);
+      --radius: 0.625rem;
+      --sidebar: oklch(0.9850 0 0);
+      --sidebar-foreground: oklch(0.1450 0 0);
+      --sidebar-primary: oklch(0.2050 0 0);
+      --sidebar-primary-foreground: oklch(0.9850 0 0);
+      --sidebar-accent: oklch(0.9700 0 0);
+      --sidebar-accent-foreground: oklch(0.2050 0 0);
+      --sidebar-border: oklch(0.9220 0 0);
+      --sidebar-ring: oklch(0.7080 0 0);
+      --font-sans: Montserrat, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Playfair Display, ui-serif, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --shadow-color: oklch(0 0 0);
+      --shadow-opacity: 0.1;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-offset-x: 0;
+      --shadow-offset-y: 1px;
+      --letter-spacing: 0em;
+      --spacing: 0.25rem;
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+      --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+      --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+      --tracking-normal: 0em;
+    }
+
+    .dark {
+      --background: oklch(0.1450 0 0);
+      --foreground: oklch(0.9850 0 0);
+      --card: oklch(0.2050 0 0);
+      --card-foreground: oklch(0.9850 0 0);
+      --popover: oklch(0.2690 0 0);
+      --popover-foreground: oklch(0.9850 0 0);
+      --primary: oklch(0.9220 0 0);
+      --primary-foreground: oklch(0.2050 0 0);
+      --secondary: oklch(0.2690 0 0);
+      --secondary-foreground: oklch(0.9850 0 0);
+      --muted: oklch(0.2690 0 0);
+      --muted-foreground: oklch(0.7080 0 0);
+      --accent: oklch(0.3710 0 0);
+      --accent-foreground: oklch(0.9850 0 0);
+      --destructive: oklch(0.7040 0.1910 22.2160);
+      --destructive-foreground: oklch(0.9850 0 0);
+      --border: oklch(0.2750 0 0);
+      --input: oklch(0.3250 0 0);
+      --ring: oklch(0.5560 0 0);
+      --chart-1: oklch(0.8100 0.1000 252);
+      --chart-2: oklch(0.6200 0.1900 260);
+      --chart-3: oklch(0.5500 0.2200 263);
+      --chart-4: oklch(0.4900 0.2200 264);
+      --chart-5: oklch(0.4200 0.1800 266);
+      --radius: 0.625rem;
+      --sidebar: oklch(0.2050 0 0);
+      --sidebar-foreground: oklch(0.9850 0 0);
+      --sidebar-primary: oklch(0.4880 0.2430 264.3760);
+      --sidebar-primary-foreground: oklch(0.9850 0 0);
+      --sidebar-accent: oklch(0.2690 0 0);
+      --sidebar-accent-foreground: oklch(0.9850 0 0);
+      --sidebar-border: oklch(0.2750 0 0);
+      --sidebar-ring: oklch(0.4390 0 0);
+      --font-sans: Montserrat, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Playfair Display, ui-serif, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --shadow-color: oklch(0 0 0);
+      --shadow-opacity: 0.1;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-offset-x: 0;
+      --shadow-offset-y: 1px;
+      --letter-spacing: 0em;
+      --spacing: 0.25rem;
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+      --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+      --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    }
+
+    @theme inline {
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-card: var(--card);
+      --color-card-foreground: var(--card-foreground);
+      --color-popover: var(--popover);
+      --color-popover-foreground: var(--popover-foreground);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-secondary: var(--secondary);
+      --color-secondary-foreground: var(--secondary-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-destructive: var(--destructive);
+      --color-destructive-foreground: var(--destructive-foreground);
+      --color-border: var(--border);
+      --color-input: var(--input);
+      --color-ring: var(--ring);
+      --color-chart-1: var(--chart-1);
+      --color-chart-2: var(--chart-2);
+      --color-chart-3: var(--chart-3);
+      --color-chart-4: var(--chart-4);
+      --color-chart-5: var(--chart-5);
+      --color-sidebar: var(--sidebar);
+      --color-sidebar-foreground: var(--sidebar-foreground);
+      --color-sidebar-primary: var(--sidebar-primary);
+      --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+      --color-sidebar-accent: var(--sidebar-accent);
+      --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+      --color-sidebar-border: var(--sidebar-border);
+      --color-sidebar-ring: var(--sidebar-ring);
+
+      --font-sans: var(--font-sans);
+      --font-mono: var(--font-mono);
+      --font-serif: var(--font-serif);
+
+      --radius-sm: calc(var(--radius) - 4px);
+      --radius-md: calc(var(--radius) - 2px);
+      --radius-lg: var(--radius);
+      --radius-xl: calc(var(--radius) + 4px);
+
+      --shadow-2xs: var(--shadow-2xs);
+      --shadow-xs: var(--shadow-xs);
+      --shadow-sm: var(--shadow-sm);
+      --shadow: var(--shadow);
+      --shadow-md: var(--shadow-md);
+      --shadow-lg: var(--shadow-lg);
+      --shadow-xl: var(--shadow-xl);
+      --shadow-2xl: var(--shadow-2xl);
+
+      --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+      --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+      --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+      --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+      --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+    }
+
+    body {
+      letter-spacing: var(--tracking-normal);
+    }
+  </style>
+  <!-- THEME:END -->
+</head>
+<body class="bg-background text-foreground">
+  <main class="mx-auto flex max-w-4xl flex-col gap-8 px-4 py-10" x-data="gallery" x-cloak>
+    <header class="flex items-center gap-3">
+      <span class="flex size-10 items-center justify-center rounded-md bg-primary font-bold text-primary-foreground" aria-hidden="true">NP</span>
+      <div>
+        <h1 class="text-2xl font-semibold">Prototypes</h1>
+        <p class="text-muted-foreground">Design concepts built with shadcn/ui (Basecoat). Prototypes only: data is sample data.</p>
+      </div>
+      <button type="button" onclick="window.basecoat.theme.toggle()" class="btn ms-auto" data-variant="outline" data-size="icon-sm">
+        <span class="sr-only dark:hidden">Switch to dark mode</span>
+        <span class="sr-only hidden dark:inline">Switch to light mode</span>
+        <span class="hidden dark:block"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        <span class="block dark:hidden"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+      </button>
+    </header>
+
+    <section class="grid gap-4 sm:grid-cols-2" aria-label="All prototypes" x-show="items.length">
+      <template x-for="item in items" :key="item.name">
+        <a class="card transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" :href="`prototypes/${item.name}/index.html`">
+          <header>
+            <h2 x-text="item.title"></h2>
+            <p x-text="item.description"></p>
+          </header>
+          <footer><p class="text-sm text-muted-foreground" x-text="formatDate(item.date)"></p></footer>
+        </a>
+      </template>
+    </section>
+
+    <section class="empty rounded-lg border border-dashed" x-show="!items.length">
+      <header>
+        <h3>No prototypes yet</h3>
+        <p>Run /new-prototype in Claude Code to add the first one.</p>
+      </header>
+    </section>
+
+    <footer class="text-sm text-muted-foreground">
+      <a class="underline underline-offset-4" href="template.html">Open the template</a> to see every component.
+    </footer>
+  </main>
+
+  <!-- PROTOTYPES: newest first. /new-prototype updates this list. -->
+  <script type="application/json" id="prototypes">
+[
+  {
+    "name": "example-dashboard",
+    "title": "Example dashboard",
+    "date": "2026-12-08",
+    "description": "Support tickets overview built from data/sample.csv: KPIs, chart, searchable table and row detail."
+  }
+]</script>
+
+  <script>
+    document.addEventListener("alpine:init", () => {
+      Alpine.data("gallery", () => ({
+        items: JSON.parse(document.getElementById("prototypes").textContent || "[]"),
+        formatDate(d) {
+          const dt = new Date(d + "T00:00:00");
+          return isNaN(dt) ? d : dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        },
+      }));
+    });
+  </script>
+</body>
+</html>
