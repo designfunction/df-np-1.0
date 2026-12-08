@@ -1,0 +1,31 @@
+id,subject,customer,status,priority,channel,created,resolution_hours,csat,agent
+T-1001,Cannot reset password,Harbour Foods,Resolved,High,Email,2026-11-02,4.5,5,Priya Shah
+T-1002,Invoice shows wrong VAT rate,Northgate Studio,Resolved,Medium,Email,2026-11-02,26,4,Tom Ellis
+T-1003,Export to CSV times out on large reports,Fenwick & Co,Open,High,Chat,2026-11-03,,,Priya Shah
+T-1004,Add a second admin to our account,Blue Door Dental,Resolved,Low,Email,2026-11-03,2,5,Aisha Okafor
+T-1005,Dashboard loads slowly in the morning,Harbour Foods,Pending,Medium,Phone,2026-11-04,,,Tom Ellis
+T-1006,Billing,Kestrel Logistics,Closed,Low,Email,2026-11-04,0,3,Aisha Okafor
+T-1007,"After the latest update, the scheduled weekly summary email arrives twice for some team members and not at all for others, even though their notification settings look identical in the admin panel",Marlow Analytics,Open,Urgent,Email,2026-11-05,,,Priya Shah
+T-1008,Single sign-on fails for new starters,Northgate Studio,Resolved,Urgent,Chat,2026-11-06,8,4,Tom Ellis
+T-1009,Question about data retention,Willow Lane Nursery,Resolved,Low,Email,2026-11-06,30.5,5,
+T-1010,Mobile app crashes on upload,Fenwick & Co,Pending,High,Phone,2026-11-07,,,Aisha Okafor
+T-1011,Change company address,Kestrel Logistics,Resolved,Low,Email,2026-11-08,1,,Aisha Okafor
+T-1012,Charged twice in October,Blue Door Dental,Resolved,High,Phone,2026-11-08,6,2,Tom Ellis
+T-1013,Need API rate limit increase,Marlow Analytics,Closed,Medium,Email,2026-11-09,48,4,Priya Shah
+T-1014,Report totals do not match finance system,Harbour Foods,Open,High,Email,2026-11-10,,,Tom Ellis
+T-1015,How do I archive old projects?,Willow Lane Nursery,Resolved,Low,Chat,2026-11-10,0.5,5,Aisha Okafor
+T-1016,Webhook deliveries failing with 500 errors,Ashby Engineering,Resolved,Urgent,Email,2026-11-11,12,3,Priya Shah
+T-1017,Translate interface into Welsh,Ashby Engineering,Closed,Low,Email,2026-11-12,0,,
+T-1018,User locked out after three attempts,Northgate Studio,Resolved,Medium,Phone,2026-11-12,1.5,5,Tom Ellis
+T-1019,Import from spreadsheet skips blank rows,Fenwick & Co,Pending,Medium,Chat,2026-11-13,,,Aisha Okafor
+T-1020,Downgrade plan at renewal,Kestrel Logistics,Resolved,Low,Email,2026-11-14,20,4,Aisha Okafor
+T-1021,Accessibility: screen reader skips filter labels,Marlow Analytics,Open,Medium,Email,2026-11-15,,,Priya Shah
+T-1022,Two-factor codes arrive late,Blue Door Dental,Resolved,High,Chat,2026-11-16,3,4,Tom Ellis
+T-1023,Request for security questionnaire,Ashby Engineering,Resolved,Medium,Email,2026-11-17,72,5,Priya Shah
+T-1024,Calendar sync shows events an hour out,Willow Lane Nursery,Open,Low,Phone,2026-11-18,,,
+T-1025,Cancel subscription,Harbour Foods,Closed,Medium,Email,2026-11-19,5,1,Aisha Okafor
+T-1026,Bulk edit changes the wrong records,Fenwick & Co,Resolved,Urgent,Phone,2026-11-20,9.5,3,Tom Ellis
+T-1027,Feature idea: saved filters,Northgate Studio,Closed,Low,Chat,2026-11-21,0,4,Priya Shah
+T-1028,PDF export cuts off the last column,Marlow Analytics,Pending,Medium,Email,2026-11-22,,,Aisha Okafor
+T-1029,Cannot invite users from a personal email domain,Kestrel Logistics,Resolved,Medium,Chat,2026-11-23,2.5,4,Tom Ellis
+T-1030,,Ashby Engineering,Open,,Email,2026-11-24,,,
