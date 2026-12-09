@@ -1,46 +1,58 @@
-# Test run
+# Test run: avoided emissions change
 
-> Fill in what you know. Leave a section blank rather than guess. Delete the hints in italics.
+Practice brief (fictional data). Status: draft, open questions at the end.
 
 ## 1. Wireframe or sketch
-_Drop images into this folder and link them here. Note what's fixed and what's open._
-
-- ![Wireframe](wireframe.png)
-- Figma frame (optional):
+- ![KPI overview sketch](wireframe.png)
+- Fixed: page title "Portfolio NP", section "Avoided Emissions", reporting period select, headline KPI (actual avoided emissions in tCO2e) with change vs estimate.
+- Open: whether a separate "estimated" KPI card is needed (feels redundant), and where the asset list and explanation of the change sit.
 
 ## 2. Problem
-_One or two sentences. What's going wrong, for whom, and how we know._
+A Sustainability Analyst at an investment company needs to understand the causes of estimated avoided emissions changes in their portfolio, because it's hard to interpret from thousands of data points.
+
+Total portfolio avoided emissions are up 20% between two reporting periods. The rise could come from company performance, changes in holdings, new company disclosures or revised calculation methods.
 
 ## 3. User
-_Who uses this screen, how often, and what they know already._
+- **Primary:** Alex, Sustainability Analyst, preparing a fund's annual impact report against a deadline.
+- **Secondary:** Portfolio Manager, who asks "What changed, and what can we confidently say to clients?" and must not be blindsided.
 
 ## 4. Job to be done
-_When I …, I want to …, so I can …_
+When avoided emissions change sharply between reporting periods, I want to see which assets and causes drove it and how solid the evidence is, so I can write a supportable explanation in the impact report.
 
 ## 5. Key screen or flow
-_The one screen or the steps to show. Number the steps._
-
-1.
-2.
+1. Trigger: year-end report deadline.
+2. Review: portfolio KPI overview for the selected reporting period.
+3. Analyse: triage the assets and activities with the biggest impact (e.g. top 5 contributors).
+4. Understand: open an asset to see why it changed, with source, reported vs modelled, and calculation notes.
+5. Export: download a CSV or summary for the report.
 
 ## 6. States to show
 - [ ] Default, with realistic data
 - [ ] Empty (no data yet)
 - [ ] Loading (skeleton)
-- [ ] Error or missing values
-- [ ] Success or confirmation
-- [ ] Other:
+- [ ] Error or missing values (historical gaps)
+- [ ] Success or confirmation (export)
+- [ ] Other: low confidence (modelled estimate, no company disclosure)
 
 ## 7. Data
-- **File:** `data/….csv`
-- **What one row is:** _e.g. one company in a portfolio_
-- **Columns:**
+- **File:** `data/….csv` (to be generated: a few hundred fictional assets)
+- **What one row is:** one asset (company holding) in the portfolio, with values for both reporting periods.
+- **Columns (proposed):**
 
-| Column | Type (text, number, date, category) | Drives which part of the UI |
+| Column | Type | Drives which part of the UI |
 | --- | --- | --- |
-| | | |
+| Asset name | text | Table, contributor list |
+| Business activity | category | Filter, group-by "top activities" |
+| Valuation ($), both periods | number | Table, holding-change driver |
+| Avoided emissions (tCO2e), both periods | number | KPI total, contribution to change |
+| Estimated avoided emissions (tCO2e) | number | KPI "vs estimated" |
+| Data source (reported / modelled) | category | Badge, confidence |
+| Change reason | category | Grouping of the change (performance, holding change, new disclosure, method change) |
 
-- **Numbers on screen and how they're worked out:** _e.g. "Average score = mean of score, ignoring blanks"_
+- **Numbers on screen:** total avoided emissions = sum per period; change % = (current − previous) ÷ previous; contribution per asset = its change ÷ total change.
 
 ## 8. Out of scope
-_What we're deliberately not showing._
+Scientific calculations, a production backend, more than one portfolio, metric or pair of reporting periods.
+
+## Open questions
+See the project thread.
