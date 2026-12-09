@@ -35,8 +35,8 @@ When avoided emissions change sharply between reporting periods, I want to see w
 - [ ] Other: low confidence (modelled estimate, no company disclosure)
 
 ## 7. Data
-- **File:** `data/….csv` (to be generated: a few hundred fictional assets)
-- **What one row is:** one asset (company holding) in the portfolio, with values for both reporting periods.
+- **File:** `data/avoided-emissions.csv` (200 fictional assets × 2 periods)
+- **What one row is:** one asset in one reporting period (2023–2024 or 2024–2025), with estimated and actual avoided emissions.
 - **Columns (proposed):**
 
 | Column | Type | Drives which part of the UI |
