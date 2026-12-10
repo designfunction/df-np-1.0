@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Podchaser · NP</title>
+
+  <!-- Dark mode: apply the saved choice before anything paints (Basecoat theme-switcher pattern) -->
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem("themeMode");
+        if (stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- LIBS:START (pinned versions; see docs/publishing.md to switch to /vendor) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/chart.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.7.1/papaparse.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" defer></script>
+  <!-- LIBS:END -->
+
+  <!-- Basecoat + Tailwind glue. Do not edit: maps class-based dark mode and keeps Basecoat borders after Tailwind's reset. -->
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @layer base {
+      *, ::before, ::after { border-color: var(--border); }
+    }
+  </style>
+  <style>[x-cloak] { display: none !important; }</style>
+
+  <!-- THEME:START (generated from theme/tweakcn.css by /apply-theme; do not edit by hand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap">
+  <style type="text/tailwindcss">
+    :root {
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.1450 0 0);
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.1450 0 0);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.1450 0 0);
+      --primary: oklch(0.4675 0.2223 307.4708);
+      --primary-foreground: oklch(0.9850 0 0);
+      --secondary: oklch(0.9740 0.0040 286.3258);
+      --secondary-foreground: oklch(0.2046 0 0);
+      --muted: oklch(0.9700 0 0);
+      --muted-foreground: oklch(0.5560 0 0);
+      --accent: oklch(0.9740 0.0040 286.3258);
+      --accent-foreground: oklch(0.2046 0 0);
+      --destructive: oklch(0.5770 0.2450 27.3250);
+      --destructive-foreground: oklch(1 0 0);
+      --border: oklch(0.9220 0 0);
+      --input: oklch(0.9220 0 0);
+      --ring: oklch(0.7080 0 0);
+      --chart-1: oklch(0.8100 0.1000 252);
+      --chart-2: oklch(0.6200 0.1900 260);
+      --chart-3: oklch(0.5500 0.2200 263);
+      --chart-4: oklch(0.4900 0.2200 264);
+      --chart-5: oklch(0.4200 0.1800 266);
+      --radius: 0.625rem;
+      --sidebar: oklch(0.9850 0 0);
+      --sidebar-foreground: oklch(0.1450 0 0);
+      --sidebar-primary: oklch(0.2050 0 0);
+      --sidebar-primary-foreground: oklch(0.9850 0 0);
+      --sidebar-accent: oklch(0.9700 0 0);
+      --sidebar-accent-foreground: oklch(0.2050 0 0);
+      --sidebar-border: oklch(0.9220 0 0);
+      --sidebar-ring: oklch(0.7080 0 0);
+      --font-sans: Montserrat, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Playfair Display, ui-serif, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --shadow-color: oklch(0 0 0);
+      --shadow-opacity: 0.1;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-offset-x: 0;
+      --shadow-offset-y: 1px;
+      --letter-spacing: 0em;
+      --spacing: 0.25rem;
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+      --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+      --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+      --tracking-normal: 0em;
+    }
+
+    .dark {
+      --background: oklch(0.1450 0 0);
+      --foreground: oklch(0.9850 0 0);
+      --card: oklch(0.2050 0 0);
+      --card-foreground: oklch(0.9850 0 0);
+      --popover: oklch(0.2690 0 0);
+      --popover-foreground: oklch(0.9850 0 0);
+      --primary: oklch(0.9220 0 0);
+      --primary-foreground: oklch(0.2050 0 0);
+      --secondary: oklch(0.2690 0 0);
+      --secondary-foreground: oklch(0.9850 0 0);
+      --muted: oklch(0.2690 0 0);
+      --muted-foreground: oklch(0.7080 0 0);
+      --accent: oklch(0.3710 0 0);
+      --accent-foreground: oklch(0.9850 0 0);
+      --destructive: oklch(0.7040 0.1910 22.2160);
+      --destructive-foreground: oklch(0.9850 0 0);
+      --border: oklch(0.2750 0 0);
+      --input: oklch(0.3250 0 0);
+      --ring: oklch(0.5560 0 0);
+      --chart-1: oklch(0.8100 0.1000 252);
+      --chart-2: oklch(0.6200 0.1900 260);
+      --chart-3: oklch(0.5500 0.2200 263);
+      --chart-4: oklch(0.4900 0.2200 264);
+      --chart-5: oklch(0.4200 0.1800 266);
+      --radius: 0.625rem;
+      --sidebar: oklch(0.2050 0 0);
+      --sidebar-foreground: oklch(0.9850 0 0);
+      --sidebar-primary: oklch(0.4880 0.2430 264.3760);
+      --sidebar-primary-foreground: oklch(0.9850 0 0);
+      --sidebar-accent: oklch(0.2690 0 0);
+      --sidebar-accent-foreground: oklch(0.9850 0 0);
+      --sidebar-border: oklch(0.2750 0 0);
+      --sidebar-ring: oklch(0.4390 0 0);
+      --font-sans: Montserrat, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Playfair Display, ui-serif, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --shadow-color: oklch(0 0 0);
+      --shadow-opacity: 0.1;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-offset-x: 0;
+      --shadow-offset-y: 1px;
+      --letter-spacing: 0em;
+      --spacing: 0.25rem;
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+      --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+      --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    }
+
+    @theme inline {
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-card: var(--card);
+      --color-card-foreground: var(--card-foreground);
+      --color-popover: var(--popover);
+      --color-popover-foreground: var(--popover-foreground);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-secondary: var(--secondary);
+      --color-secondary-foreground: var(--secondary-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-destructive: var(--destructive);
+      --color-destructive-foreground: var(--destructive-foreground);
+      --color-border: var(--border);
+      --color-input: var(--input);
+      --color-ring: var(--ring);
+      --color-chart-1: var(--chart-1);
+      --color-chart-2: var(--chart-2);
+      --color-chart-3: var(--chart-3);
+      --color-chart-4: var(--chart-4);
+      --color-chart-5: var(--chart-5);
+      --color-sidebar: var(--sidebar);
+      --color-sidebar-foreground: var(--sidebar-foreground);
+      --color-sidebar-primary: var(--sidebar-primary);
+      --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+      --color-sidebar-accent: var(--sidebar-accent);
+      --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+      --color-sidebar-border: var(--sidebar-border);
+      --color-sidebar-ring: var(--sidebar-ring);
+
+      --font-sans: var(--font-sans);
+      --font-mono: var(--font-mono);
+      --font-serif: var(--font-serif);
+
+      --radius-sm: calc(var(--radius) - 4px);
+      --radius-md: calc(var(--radius) - 2px);
+      --radius-lg: var(--radius);
+      --radius-xl: calc(var(--radius) + 4px);
+
+      --shadow-2xs: var(--shadow-2xs);
+      --shadow-xs: var(--shadow-xs);
+      --shadow-sm: var(--shadow-sm);
+      --shadow: var(--shadow);
+      --shadow-md: var(--shadow-md);
+      --shadow-lg: var(--shadow-lg);
+      --shadow-xl: var(--shadow-xl);
+      --shadow-2xl: var(--shadow-2xl);
+
+      --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+      --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+      --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+      --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+      --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+    }
+
+    body {
+      letter-spacing: var(--tracking-normal);
+    }
+  </style>
+  <!-- THEME:END -->
+</head>
+<body class="bg-background text-foreground">
+
+<!-- ============================ APP LAYOUT ============================
+     Sidebar + header + main. For a single-feature prototype, delete the
+     <aside> and keep <main>. -->
+<aside id="sidebar" class="sidebar" data-side="left" aria-hidden="false">
+  <nav aria-label="Main navigation">
+    <header>
+      <a href="#" class="flex items-center gap-2 px-2 py-1.5 font-semibold">
+        <span class="flex size-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground" aria-hidden="true">NP</span>
+        <span>NP</span>
+      </a>
+    </header>
+    <section class="scrollbar scrollbar-thin">
+      <div role="group" aria-labelledby="nav-group-main">
+        <h3 id="nav-group-main">Workspace</h3>
+        <ul>
+          <li>
+            <a href="#" aria-current="page">
+              <svg class="lucide lucide-layout-dashboard" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-inbox" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></svg>
+              <span>Tickets</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+              <span>Customers</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <footer>
+      <a href="../../index.html" class="btn w-full justify-start" data-variant="ghost" data-size="sm">← All prototypes</a>
+    </footer>
+  </nav>
+</aside>
+
+<main class="min-h-screen" x-data="app" x-cloak>
+  <header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background px-4">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-controls="sidebar" aria-label="Toggle sidebar" onclick="document.getElementById('sidebar')?.toggle()">
+      <svg class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+    </button>
+    <h1 class="text-base font-semibold" x-text="config.title"></h1>
+    <div class="ms-auto flex items-center gap-2">
+      <button type="button" class="btn" data-variant="outline" data-size="sm" @click="exportView()">Export view</button>
+      <button type="button" onclick="window.basecoat.theme.toggle()" class="btn" data-variant="outline" data-size="icon-sm">
+        <span class="sr-only dark:hidden">Switch to dark mode</span>
+        <span class="sr-only hidden dark:inline">Switch to light mode</span>
+        <span class="hidden dark:block"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        <span class="block dark:hidden"><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 p-4 md:p-6">
+
+    <!-- ===== Empty data state ===== -->
+    <template x-if="rows.length === 0">
+      <section class="empty rounded-lg border border-dashed">
+        <header>
+          <figure><svg class="lucide lucide-file-text" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></figure>
+          <h3>No data yet</h3>
+          <p x-text="parseError || 'Paste a CSV into the data block at the bottom of this file to fill this page.'"></p>
+        </header>
+      </section>
+    </template>
+
+    <template x-if="rows.length > 0">
+      <div class="flex flex-col gap-6">
+
+        <!-- ===== KPI cards: every number is worked out from the data (see CONFIG.kpis) ===== -->
+        <section aria-label="Key figures" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <template x-for="kpi in kpis" :key="kpi.label">
+            <div class="card">
+              <header>
+                <p x-text="kpi.label"></p>
+                <h2 class="text-3xl font-semibold tabular-nums" x-text="kpi.value"></h2>
+              </header>
+              <footer><p class="text-sm text-muted-foreground" x-text="kpi.hint"></p></footer>
+            </div>
+          </template>
+        </section>
+
+        <!-- ===== Chart (Basecoat Chart helper on Chart.js, coloured with --chart-* tokens) ===== -->
+        <section class="card" x-show="config.chart">
+          <header>
+            <h2 x-text="config.chart?.title"></h2>
+            <p x-text="config.chart?.description"></p>
+          </header>
+          <section>
+            <!-- Classes on the canvas move to Basecoat's chart container: set the height here -->
+            <canvas id="main-chart" class="h-64 aspect-auto" role="img" :aria-label="config.chart?.title"></canvas>
+          </section>
+        </section>
+
+        <!-- ===== Table with search, filter and sort ===== -->
+        <section class="card">
+          <header>
+            <h2 x-text="config.tableTitle"></h2>
+            <p>Showing <span x-text="filtered.length"></span> of <span x-text="rows.length"></span> rows</p>
+          </header>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-end gap-3">
+              <div class="grid gap-2">
+                <label class="label" for="table-search">Search</label>
+                <input id="table-search" class="input w-64" type="search" placeholder="Search all columns" x-model.debounce.150ms="query">
+              </div>
+              <template x-if="config.filterBy">
+                <div class="grid gap-2">
+                  <label class="label" for="table-filter" x-text="label(config.filterBy)"></label>
+                  <select id="table-filter" class="select w-44" x-model="filterValue">
+                    <option value="">All</option>
+                    <template x-for="v in uniqueValues(config.filterBy)" :key="v">
+                      <option :value="v" x-text="v"></option>
+                    </template>
+                  </select>
+                </div>
+              </template>
+              <button type="button" class="btn" data-variant="ghost" x-show="query || filterValue" @click="query=''; filterValue=''">Clear</button>
+            </div>
+
+            <div class="table-container" x-show="filtered.length > 0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <template x-for="col in columns" :key="col">
+                      <th :aria-sort="sortKey === col ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'">
+                        <button type="button" class="btn -ms-3" data-variant="ghost" data-size="sm" @click="sortBy(col)">
+                          <span x-text="label(col)"></span>
+                          <svg class="lucide lucide-arrow-up-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+                        </button>
+                      </th>
+                    </template>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template x-for="(row, i) in filtered" :key="row[config.idKey] ?? i">
+                    <tr class="cursor-pointer" tabindex="0" @click="openRow(row)" @keydown.enter="openRow(row)">
+                      <template x-for="col in columns" :key="col">
+                        <td class="max-w-xs">
+                          <template x-if="config.badgeColumns.includes(col) && !isBlank(row[col])">
+                            <span class="badge" :data-variant="badgeVariant(row[col])" x-text="row[col]"></span>
+                          </template>
+                          <template x-if="!(config.badgeColumns.includes(col) && !isBlank(row[col]))">
+                            <span class="block truncate" :class="isBlank(row[col]) && 'text-muted-foreground'" :title="fmt(row[col])" x-text="fmt(row[col])"></span>
+                          </template>
+                        </td>
+                      </template>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+
+            <section class="empty" x-show="filtered.length === 0">
+              <header>
+                <h3>No matching rows</h3>
+                <p>Try a different search or clear the filter.</p>
+              </header>
+              <footer><button type="button" class="btn" data-variant="outline" @click="query=''; filterValue=''">Clear search</button></footer>
+            </section>
+          </div>
+        </section>
+      </div>
+    </template>
+  </div>
+
+  <!-- ===== Row detail sheet ===== -->
+  <dialog id="row-sheet" class="sheet" data-side="right" aria-labelledby="row-sheet-title" onclick="if (event.target === this) this.close()">
+    <div>
+      <header>
+        <h2 id="row-sheet-title" x-text="selected ? fmt(selected[config.titleKey]) : ''"></h2>
+        <p x-text="selected ? fmt(selected[config.idKey]) : ''"></p>
+      </header>
+      <section class="px-4">
+        <dl class="grid gap-4">
+          <template x-for="col in allColumns" :key="col">
+            <div class="grid gap-1">
+              <dt class="text-sm text-muted-foreground" x-text="label(col)"></dt>
+              <dd class="text-sm break-words" x-text="selected ? fmt(selected[col]) : ''"></dd>
+            </div>
+          </template>
+        </dl>
+      </section>
+      <footer>
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">Done</button>
+      </footer>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close" onclick="this.closest('dialog').close()">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- GALLERY:START  Component gallery: copy patterns from here, then delete this whole block in finished prototypes. -->
+  <div class="mx-auto max-w-7xl px-4 pb-12 md:px-6">
+    <details class="rounded-lg border">
+      <summary class="cursor-pointer px-4 py-3 font-medium">Component gallery (delete in finished prototypes)</summary>
+      <div class="grid gap-8 border-t p-4 md:grid-cols-2">
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Buttons</h3>
+          <div class="flex flex-wrap gap-2">
+            <button class="btn">Primary</button>
+            <button class="btn" data-variant="secondary">Secondary</button>
+            <button class="btn" data-variant="outline">Outline</button>
+            <button class="btn" data-variant="ghost">Ghost</button>
+            <button class="btn" data-variant="destructive">Delete</button>
+            <button class="btn" data-variant="link">Link</button>
+            <button class="btn" data-size="sm">Small</button>
+            <button class="btn" data-size="lg">Large</button>
+            <button class="btn" disabled>Disabled</button>
+            <button class="btn" data-variant="outline" data-size="icon" aria-label="Add"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Badges</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge">Default</span>
+            <span class="badge" data-variant="secondary">Secondary</span>
+            <span class="badge" data-variant="destructive">Destructive</span>
+            <span class="badge" data-variant="outline">Outline</span>
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Input and field</h3>
+          <div role="group" class="field">
+            <label for="g-email">Work email</label>
+            <input id="g-email" type="email" placeholder="name@company.com">
+            <p>We'll only use this to send the report.</p>
+          </div>
+          <div role="group" class="field" data-invalid>
+            <label for="g-ref">Reference</label>
+            <input id="g-ref" type="text" aria-invalid="true" aria-describedby="g-ref-error" value="ABC">
+            <p id="g-ref-error" role="alert">References are eight characters long.</p>
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Select (native) and custom select</h3>
+          <label class="label" for="g-native">Priority</label>
+          <select id="g-native" class="select w-48">
+            <option>Low</option><option>Medium</option><option>High</option>
+          </select>
+          <div id="g-select" class="select" data-placeholder="Choose a region">
+            <button type="button" class="w-48" id="g-select-trigger" aria-label="Region" aria-haspopup="listbox" aria-expanded="false" aria-controls="g-select-listbox">
+              <span>Choose a region</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="g-select-popover" data-popover aria-hidden="true">
+              <div role="listbox" id="g-select-listbox" aria-orientation="vertical" aria-labelledby="g-select-trigger">
+                <div role="option" data-value="uk">United Kingdom</div>
+                <div role="option" data-value="eu">Europe</div>
+                <div role="option" data-value="us">North America</div>
+              </div>
+            </div>
+            <input type="hidden" name="region" value="">
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Combobox</h3>
+          <div id="g-combobox" class="combobox w-64">
+            <input type="text" role="combobox" placeholder="Search customers" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Customer" aria-autocomplete="list" aria-expanded="false" aria-controls="g-combobox-listbox"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6"/></svg>
+            <div id="g-combobox-popover" data-popover aria-hidden="true">
+              <div role="listbox" id="g-combobox-listbox" aria-orientation="vertical" data-empty="No customers found.">
+                <div role="option" data-value="Harbour Foods">Harbour Foods</div>
+                <div role="option" data-value="Northgate Studio">Northgate Studio</div>
+                <div role="option" data-value="Fenwick &amp; Co">Fenwick &amp; Co</div>
+              </div>
+            </div>
+            <input type="hidden" name="customer" value="">
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Tabs</h3>
+          <div class="tabs w-full" id="g-tabs">
+            <nav role="tablist" aria-label="Report period" aria-orientation="horizontal">
+              <button type="button" role="tab" id="g-tabs-tab-1" aria-controls="g-tabs-panel-1" aria-selected="true" tabindex="0">This week</button>
+              <button type="button" role="tab" id="g-tabs-tab-2" aria-controls="g-tabs-panel-2" aria-selected="false" tabindex="-1">This month</button>
+            </nav>
+            <div role="tabpanel" id="g-tabs-panel-1" aria-labelledby="g-tabs-tab-1" tabindex="0"><p class="text-sm">Figures for the last seven days.</p></div>
+            <div role="tabpanel" id="g-tabs-panel-2" aria-labelledby="g-tabs-tab-2" tabindex="0" hidden><p class="text-sm">Figures for the calendar month.</p></div>
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Dialog, sheet, dropdown and toast</h3>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('g-dialog').showModal()">Open dialog</button>
+            <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('g-sheet').showModal()">Open sheet</button>
+            <div id="g-dropdown" class="dropdown-menu">
+              <button type="button" id="g-dropdown-trigger" aria-haspopup="menu" aria-controls="g-dropdown-menu" aria-expanded="false" class="btn" data-variant="outline">Actions</button>
+              <div id="g-dropdown-popover" data-popover aria-hidden="true" class="w-40">
+                <div role="menu" id="g-dropdown-menu" aria-labelledby="g-dropdown-trigger">
+                  <div role="menuitem">Edit</div>
+                  <div role="menuitem">Duplicate</div>
+                  <hr role="separator">
+                  <div role="menuitem">Archive</div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({category: 'success', title: 'Changes saved', description: 'Your report has been updated.'})">Show toast</button>
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Card</h3>
+          <div class="card">
+            <header>
+              <h2>Monthly summary</h2>
+              <p>Sent on the first working day of each month.</p>
+            </header>
+            <section><p class="text-sm">Card content goes here.</p></section>
+            <footer><button class="btn" data-size="sm">View summary</button></footer>
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3">
+          <h3 class="font-semibold">Empty state and skeleton</h3>
+          <section class="empty rounded-lg border border-dashed">
+            <header>
+              <h3>No saved views</h3>
+              <p>Save a filter to see it here.</p>
+            </header>
+            <footer><button class="btn" data-size="sm">Save current view</button></footer>
+          </section>
+          <div class="flex items-center gap-3">
+            <div class="skeleton size-10 rounded-full"></div>
+            <div class="grid gap-2">
+              <div class="skeleton h-4 w-48"></div>
+              <div class="skeleton h-4 w-32"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid content-start gap-3 md:col-span-2">
+          <h3 class="font-semibold">Table (static)</h3>
+          <div class="table-container">
+            <table class="table">
+              <thead><tr><th>Customer</th><th>Status</th><th class="text-right">Tickets</th></tr></thead>
+              <tbody>
+                <tr><td>Harbour Foods</td><td><span class="badge" data-variant="secondary">Active</span></td><td class="text-right tabular-nums">4</td></tr>
+                <tr><td>Northgate Studio</td><td><span class="badge" data-variant="outline">Trial</span></td><td class="text-right tabular-nums">2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </details>
+
+    <dialog id="g-dialog" class="dialog" aria-labelledby="g-dialog-title" aria-describedby="g-dialog-desc" onclick="if (event.target === this) this.close()">
+      <div class="sm:max-w-sm">
+        <header>
+          <h2 id="g-dialog-title">Rename report</h2>
+          <p id="g-dialog-desc">The new name is shown to everyone in your team.</p>
+        </header>
+        <section>
+          <div role="group" class="field">
+            <label for="g-dialog-name">Report name</label>
+            <input id="g-dialog-name" type="text" value="Weekly support summary">
+          </div>
+        </section>
+        <footer>
+          <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
+          <button type="button" class="btn" onclick="this.closest('dialog').close()">Save</button>
+        </footer>
+        <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+    </dialog>
+
+    <dialog id="g-sheet" class="sheet" data-side="right" aria-labelledby="g-sheet-title" onclick="if (event.target === this) this.close()">
+      <div>
+        <header>
+          <h2 id="g-sheet-title">Filters</h2>
+          <p>Narrow down the list.</p>
+        </header>
+        <section class="px-4"><p class="text-sm">Sheet content goes here.</p></section>
+        <footer><button type="button" class="btn" onclick="this.closest('dialog').close()">Apply</button></footer>
+      </div>
+    </dialog>
+  </div>
+  <!-- GALLERY:END -->
+</main>
+
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+
+<!-- ============================ DATA ============================
+     Paste the CSV verbatim between the tags (use /add-data). Never retype it. -->
+<script type="text/csv" id="data">
+id,subject,customer,status,priority,channel,created,resolution_hours,csat,agent
+T-1001,Cannot reset password,Harbour Foods,Resolved,High,Email,2026-11-02,4.5,5,Priya Shah
+T-1002,Invoice shows wrong VAT rate,Northgate Studio,Resolved,Medium,Email,2026-11-02,26,4,Tom Ellis
+T-1003,Export to CSV times out on large reports,Fenwick & Co,Open,High,Chat,2026-11-03,,,Priya Shah
+T-1004,Add a second admin to our account,Blue Door Dental,Resolved,Low,Email,2026-11-03,2,5,Aisha Okafor
+T-1005,Dashboard loads slowly in the morning,Harbour Foods,Pending,Medium,Phone,2026-11-04,,,Tom Ellis
+T-1006,Billing,Kestrel Logistics,Closed,Low,Email,2026-11-04,0,3,Aisha Okafor
+T-1007,"After the latest update, the scheduled weekly summary email arrives twice for some team members and not at all for others, even though their notification settings look identical in the admin panel",Marlow Analytics,Open,Urgent,Email,2026-11-05,,,Priya Shah
+T-1008,Single sign-on fails for new starters,Northgate Studio,Resolved,Urgent,Chat,2026-11-06,8,4,Tom Ellis
+T-1009,Question about data retention,Willow Lane Nursery,Resolved,Low,Email,2026-11-06,30.5,5,
+T-1010,Mobile app crashes on upload,Fenwick & Co,Pending,High,Phone,2026-11-07,,,Aisha Okafor
+T-1011,Change company address,Kestrel Logistics,Resolved,Low,Email,2026-11-08,1,,Aisha Okafor
+T-1012,Charged twice in October,Blue Door Dental,Resolved,High,Phone,2026-11-08,6,2,Tom Ellis
+T-1013,Need API rate limit increase,Marlow Analytics,Closed,Medium,Email,2026-11-09,48,4,Priya Shah
+T-1014,Report totals do not match finance system,Harbour Foods,Open,High,Email,2026-11-10,,,Tom Ellis
+T-1015,How do I archive old projects?,Willow Lane Nursery,Resolved,Low,Chat,2026-11-10,0.5,5,Aisha Okafor
+T-1016,Webhook deliveries failing with 500 errors,Ashby Engineering,Resolved,Urgent,Email,2026-11-11,12,3,Priya Shah
+T-1017,Translate interface into Welsh,Ashby Engineering,Closed,Low,Email,2026-11-12,0,,
+T-1018,User locked out after three attempts,Northgate Studio,Resolved,Medium,Phone,2026-11-12,1.5,5,Tom Ellis
+T-1019,Import from spreadsheet skips blank rows,Fenwick & Co,Pending,Medium,Chat,2026-11-13,,,Aisha Okafor
+T-1020,Downgrade plan at renewal,Kestrel Logistics,Resolved,Low,Email,2026-11-14,20,4,Aisha Okafor
+T-1021,Accessibility: screen reader skips filter labels,Marlow Analytics,Open,Medium,Email,2026-11-15,,,Priya Shah
+T-1022,Two-factor codes arrive late,Blue Door Dental,Resolved,High,Chat,2026-11-16,3,4,Tom Ellis
+T-1023,Request for security questionnaire,Ashby Engineering,Resolved,Medium,Email,2026-11-17,72,5,Priya Shah
+T-1024,Calendar sync shows events an hour out,Willow Lane Nursery,Open,Low,Phone,2026-11-18,,,
+T-1025,Cancel subscription,Harbour Foods,Closed,Medium,Email,2026-11-19,5,1,Aisha Okafor
+T-1026,Bulk edit changes the wrong records,Fenwick & Co,Resolved,Urgent,Phone,2026-11-20,9.5,3,Tom Ellis
+T-1027,Feature idea: saved filters,Northgate Studio,Closed,Low,Chat,2026-11-21,0,4,Priya Shah
+T-1028,PDF export cuts off the last column,Marlow Analytics,Pending,Medium,Email,2026-11-22,,,Aisha Okafor
+T-1029,Cannot invite users from a personal email domain,Kestrel Logistics,Resolved,Medium,Chat,2026-11-23,2.5,4,Tom Ellis
+T-1030,,Ashby Engineering,Open,,Email,2026-11-24,,,
+</script>
+
+<script>
+  // ============================ CONFIG ============================
+  // Map the CSV columns to the UI. This is the only part to change for new data.
+  const CONFIG = {
+    title: "Support overview",
+    tableTitle: "Tickets",
+    idKey: "id",              // unique column, shown under the title in the sheet
+    titleKey: "subject",      // main text column, used as the sheet title
+    columns: ["id", "subject", "customer", "status", "priority", "created"], // table columns; null = all
+    filterBy: "status",       // column for the filter dropdown; null = none
+    badgeColumns: ["status", "priority"],
+    badgeVariants: { Open: "default", Urgent: "destructive", High: "default", Pending: "secondary", Resolved: "outline", Closed: "outline" },
+    chart: { title: "Tickets by status", description: "All tickets in the data", by: "status", type: "bar" }, // null = no chart
+    // KPI cards. Each value is worked out from the rows currently shown (search and filter apply).
+    kpis: (rows, h) => [
+      { label: "Tickets", value: h.num(rows.length), hint: "In the current view" },
+      { label: "Open", value: h.num(h.count(rows, r => r.status === "Open")), hint: `${h.num(h.count(rows, r => r.status === "Pending"))} pending` },
+      { label: "Average resolution", value: h.isNum(h.avg(rows, "resolution_hours")) ? `${h.num(h.avg(rows, "resolution_hours"), 1)} h` : "—", hint: `From ${h.present(rows, "resolution_hours")} tickets with a time` },
+      { label: "Average CSAT", value: h.isNum(h.avg(rows, "csat")) ? `${h.num(h.avg(rows, "csat"), 1)} / 5` : "—", hint: `${h.present(rows, "csat")} ratings` },
+    ],
+  };
+
+  // ============================ HELPERS ============================
+  const H = {
+    isBlank: v => v === null || v === undefined || (typeof v === "string" && v.trim() === ""),
+    isNum: v => typeof v === "number" && Number.isFinite(v),
+    count: (rows, fn) => rows.filter(fn).length,
+    present: (rows, key) => rows.filter(r => !H.isBlank(r[key])).length,
+    sum: (rows, key) => rows.reduce((s, r) => s + (H.isNum(r[key]) ? r[key] : 0), 0),
+    avg: (rows, key) => { const v = rows.map(r => r[key]).filter(H.isNum); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; },
+    num: (v, dp = 0) => H.isNum(v) ? v.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp }) : "—",
+    groupCount: (rows, key) => rows.reduce((m, r) => { const k = H.isBlank(r[key]) ? "Not set" : String(r[key]); m[k] = (m[k] || 0) + 1; return m; }, {}),
+  };
+
+  // ============================ APP ============================
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("app", () => ({
+      config: CONFIG,
+      rows: [],
+      allColumns: [],
+      parseError: "",
+      query: "",
+      filterValue: "",
+      sortKey: null,
+      sortDir: 1,
+      selected: null,
+
+      init() {
+        const csv = document.getElementById("data").textContent.trim();
+        if (!csv) return;
+        const out = Papa.parse(csv, { header: true, dynamicTyping: true, skipEmptyLines: true });
+        if (out.errors.length) console.warn("CSV parse warnings", out.errors);
+        this.rows = out.data;
+        this.allColumns = out.meta.fields || [];
+        if (!this.rows.length) this.parseError = "The CSV has a header row but no data rows.";
+        this.$nextTick(() => this.drawChart());
+      },
+
+      get columns() {
+        const cols = (this.config.columns || []).filter(c => this.allColumns.includes(c));
+        return cols.length ? cols : this.allColumns;   // fall back to every column if CONFIG doesn't match the CSV
+      },
+
+      get filtered() {
+        const q = this.query.trim().toLowerCase();
+        let out = this.rows.filter(r =>
+          (!this.config.filterBy || !this.filterValue || String(r[this.config.filterBy]) === this.filterValue) &&
+          (!q || this.allColumns.some(c => !H.isBlank(r[c]) && String(r[c]).toLowerCase().includes(q))));
+        if (this.sortKey) {
+          const k = this.sortKey, d = this.sortDir;
+          out = [...out].sort((a, b) => {
+            const x = a[k], y = b[k];
+            if (H.isBlank(x) && H.isBlank(y)) return 0;
+            if (H.isBlank(x)) return 1;            // blanks always last
+            if (H.isBlank(y)) return -1;
+            return (H.isNum(x) && H.isNum(y) ? x - y : String(x).localeCompare(String(y), "en-GB", { numeric: true })) * d;
+          });
+        }
+        return out;
+      },
+
+      get kpis() { return this.config.kpis ? this.config.kpis(this.filtered, H) : []; },
+
+      uniqueValues(key) { return [...new Set(this.rows.map(r => r[key]).filter(v => !H.isBlank(v)).map(String))].sort(); },
+      sortBy(col) { this.sortDir = this.sortKey === col ? -this.sortDir : 1; this.sortKey = col; },
+      label(col) { return String(col).replace(/[_-]+/g, " ").replace(/^\w/, c => c.toUpperCase()); },
+      isBlank: H.isBlank,
+      fmt(v) { return H.isBlank(v) ? "—" : H.isNum(v) ? H.num(v, Number.isInteger(v) ? 0 : 1) : String(v); },
+      badgeVariant(v) { const x = this.config.badgeVariants[v] || "secondary"; return x === "default" ? null : x; },  // null = solid primary badge
+
+      openRow(row) { this.selected = row; document.getElementById("row-sheet").showModal(); },
+
+      exportView() {
+        document.getElementById("toaster").toast({ category: "success", title: "Export ready", description: `${this.filtered.length} rows exported (prototype only).` });
+      },
+
+      drawChart() {
+        const c = this.config.chart;
+        if (!c || !this.rows.length || !document.getElementById("main-chart") || !window.basecoat?.chart) return;
+        const counts = H.groupCount(this.rows, c.by);
+        const data = Object.entries(counts).map(([k, v]) => ({ label: k, count: v }));
+        window.basecoat.chart("#main-chart", {
+          type: c.type || "bar",
+          labelKey: "label",
+          data,
+          series: { count: { label: "Rows", color: "var(--chart-2)" } },
+          options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },
+        });
+      },
+    }));
+  });
+</script>
+</body>
+</html>
