@@ -32,20 +32,26 @@ Wider flow from the board: open advertising and set a budget → search for oppo
 - [ ] Other: swap a podcast **TBC**
 
 ## 7. Data
-- **File:** **TBC** (`data/podcasts.csv`)
-- **What one row is:** **TBC** (one podcast, or one podcast per month for the trend charts)
-- **Columns (candidate, from the board):**
+- **File:** `data/podcasts.csv` (made-up sample data: Monocle on Design and 99% Invisible from the wireframe, plus four invented sports and fitness shows)
+- **What one row is:** one podcast in one month (12 months, Dec 2025 to Nov 2026). Podcast details repeat on each row.
 
 | Column | Type | Drives which part of the UI |
 | --- | --- | --- |
-| name, publisher, artwork | text | Podcast card header |
-| category / themes | category | Card tags, category match |
-| rating, rating count | number | Card |
-| estimated cost per week (£) | number | Budget metric, recommendation |
-| listeners per episode, total listeners | number | Audience metric |
-| month | date | 12-month cost and audience trend charts |
+| podcast_id, podcast, publisher, description | text | Card header, picker, description |
+| categories (separated by `;`) | category | Category badges, category match |
+| rating, rating_count | number | Stars and rating text |
+| episodes_per_week | number | Frequency text, campaign reach |
+| month | date (YYYY-MM) | Trend chart x-axis |
+| listeners_per_episode | number | Listeners, reach, growth, audience chart |
+| cost_per_week_gbp | number | Costs, cost per 1,000 listens, cost chart |
 
-- **Numbers on screen and how they're worked out:** Total campaign cost = cost per week × campaign weeks **TBC**.
+- **Numbers on screen and how they're worked out** (latest month with a value):
+  - Campaign cost = cost per week × campaign weeks (whole campaign)
+  - Campaign reach = listeners per episode × episodes per week × weeks
+  - Cost per 1,000 listens = campaign cost ÷ reach × 1,000
+  - Category match = podcast categories that are brand themes ÷ all its categories
+  - Audience growth = latest listeners ÷ first month's listeners − 1
+- **Recommendation:** a podcast within budget beats one over budget. Otherwise one point each for cost per 1,000 listens, category match, reach and growth; a tie goes to cost per 1,000 listens. The panel names the winner and lists the reasons, with the trend charts as evidence.
 
 ## 8. Out of scope
 Buying ad slots, campaign management, competitor ("where are competitors advertising") view, unless confirmed.

@@ -228,7 +228,7 @@
     <header>
       <a href="#" class="flex items-center gap-2 px-2 py-1.5 font-semibold">
         <span class="flex size-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground" aria-hidden="true">NP</span>
-        <span>NP</span>
+        <span>Podchaser</span>
       </a>
     </header>
     <section class="scrollbar scrollbar-thin">
@@ -236,21 +236,21 @@
         <h3 id="nav-group-main">Workspace</h3>
         <ul>
           <li>
-            <a href="#" aria-current="page">
+            <a href="#">
               <svg class="lucide lucide-layout-dashboard" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-              <span>Overview</span>
+              <span>Discover</span>
             </a>
           </li>
           <li>
-            <a href="#">
+            <a href="#" aria-current="page">
               <svg class="lucide lucide-inbox" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></svg>
-              <span>Tickets</span>
+              <span>Compare</span>
             </a>
           </li>
           <li>
             <a href="#">
               <svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
-              <span>Customers</span>
+              <span>Campaigns</span>
             </a>
           </li>
           <li>
@@ -275,7 +275,7 @@
     </button>
     <h1 class="text-base font-semibold" x-text="config.title"></h1>
     <div class="ms-auto flex items-center gap-2">
-      <button type="button" class="btn" data-variant="outline" data-size="sm" @click="exportView()">Export view</button>
+      <span class="badge" data-variant="outline">Sample data</span>
       <button type="button" onclick="window.basecoat.theme.toggle()" class="btn" data-variant="outline" data-size="icon-sm">
         <span class="sr-only dark:hidden">Switch to dark mode</span>
         <span class="sr-only hidden dark:inline">Switch to light mode</span>
@@ -287,133 +287,201 @@
 
   <div class="mx-auto flex max-w-7xl flex-col gap-6 p-4 md:p-6">
 
-    <!-- ===== Empty data state ===== -->
-    <template x-if="rows.length === 0">
+    <!-- ===== Empty state: fewer than two podcasts in the data ===== -->
+    <template x-if="podcasts.length < 2">
       <section class="empty rounded-lg border border-dashed">
         <header>
-          <figure><svg class="lucide lucide-file-text" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></figure>
-          <h3>No data yet</h3>
-          <p x-text="parseError || 'Paste a CSV into the data block at the bottom of this file to fill this page.'"></p>
+          <figure><svg class="lucide lucide-podcast" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.85 18.58a9 9 0 1 0-9.7 0"/><path d="M8 14a5 5 0 1 1 8 0"/><circle cx="12" cy="11" r="1"/><path d="M13 17a1 1 0 1 0-2 0l.5 4.5a.5.5 0 1 0 1 0Z"/></svg></figure>
+          <h3>Pick two podcasts to compare</h3>
+          <p x-text="parseError || (podcasts.length === 1 ? 'Only one podcast is in the data. Add another to compare them side by side.' : 'Paste a podcast CSV into the data block at the bottom of this file.')"></p>
         </header>
       </section>
     </template>
 
-    <template x-if="rows.length > 0">
+    <template x-if="podcasts.length >= 2">
       <div class="flex flex-col gap-6">
 
-        <!-- ===== KPI cards: every number is worked out from the data (see CONFIG.kpis) ===== -->
-        <section aria-label="Key figures" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <template x-for="kpi in kpis" :key="kpi.label">
-            <div class="card">
-              <header>
-                <p x-text="kpi.label"></p>
-                <h2 class="text-3xl font-semibold tabular-nums" x-text="kpi.value"></h2>
-              </header>
-              <footer><p class="text-sm text-muted-foreground" x-text="kpi.hint"></p></footer>
-            </div>
-          </template>
-        </section>
-
-        <!-- ===== Chart (Basecoat Chart helper on Chart.js, coloured with --chart-* tokens) ===== -->
-        <section class="card" x-show="config.chart">
+        <!-- ===== Campaign query ===== -->
+        <section class="card" aria-labelledby="query-title">
           <header>
-            <h2 x-text="config.chart?.title"></h2>
-            <p x-text="config.chart?.description"></p>
+            <h2 id="query-title">Campaign query</h2>
+            <p>Set the campaign length and budget. Every figure below updates to match.</p>
           </header>
-          <section>
-            <!-- Classes on the canvas move to Basecoat's chart container: set the height here -->
-            <canvas id="main-chart" class="h-64 aspect-auto" role="img" :aria-label="config.chart?.title"></canvas>
+          <section class="flex flex-wrap items-end gap-4">
+            <div role="group" class="field w-40">
+              <label for="weeks">Campaign length</label>
+              <select id="weeks" class="select w-full" x-model.number="weeks">
+                <template x-for="w in config.weekOptions" :key="w">
+                  <option :value="w" x-text="`${w} weeks`" :selected="w === weeks"></option>
+                </template>
+              </select>
+            </div>
+            <div role="group" class="field w-44">
+              <label for="budget">Campaign budget (£)</label>
+              <input id="budget" class="input w-full tabular-nums" type="number" min="0" step="500" x-model.number="budget">
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="text-sm font-medium">Brand themes</span>
+              <div class="flex flex-wrap gap-1">
+                <template x-for="t in config.brandThemes" :key="t"><span class="badge" data-variant="secondary" x-text="t"></span></template>
+              </div>
+            </div>
+            <div class="ms-auto flex gap-2">
+              <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('metrics-dialog').showModal()">
+                <svg class="lucide lucide-sliders-horizontal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>
+                <span x-text="`Select metrics (${shownMetrics.length} of ${config.metrics.length})`"></span>
+              </button>
+              <button type="button" class="btn" x-show="!panelOpen" @click="openPanel()">Show recommendation</button>
+            </div>
           </section>
         </section>
 
-        <!-- ===== Table with search, filter and sort ===== -->
-        <section class="card">
-          <header>
-            <h2 x-text="config.tableTitle"></h2>
-            <p>Showing <span x-text="filtered.length"></span> of <span x-text="rows.length"></span> rows</p>
-          </header>
-          <div class="flex flex-col gap-4">
-            <div class="flex flex-wrap items-end gap-3">
-              <div class="grid gap-2">
-                <label class="label" for="table-search">Search</label>
-                <input id="table-search" class="input w-64" type="search" placeholder="Search all columns" x-model.debounce.150ms="query">
-              </div>
-              <template x-if="config.filterBy">
-                <div class="grid gap-2">
-                  <label class="label" for="table-filter" x-text="label(config.filterBy)"></label>
-                  <select id="table-filter" class="select w-44" x-model="filterValue">
-                    <option value="">All</option>
-                    <template x-for="v in uniqueValues(config.filterBy)" :key="v">
-                      <option :value="v" x-text="v"></option>
-                    </template>
-                  </select>
+        <div class="grid gap-6" :class="panelOpen ? 'lg:grid-cols-5' : ''">
+
+          <!-- ===== Two podcasts side by side ===== -->
+          <section aria-label="Podcasts being compared" class="grid gap-4 sm:grid-cols-2" :class="panelOpen ? 'lg:col-span-3' : ''">
+            <template x-for="(s, i) in compared" :key="i">
+              <article class="card gap-0 overflow-hidden pt-0" :aria-labelledby="`podcast-title-${i}`">
+                <div class="h-20 bg-primary"></div>
+                <div class="-mt-14 flex justify-center">
+                  <div class="flex size-28 items-center justify-center rounded-lg border-4 border-background bg-muted text-3xl font-bold text-muted-foreground shadow-md" aria-hidden="true" x-text="initials(s.p.name)"></div>
                 </div>
-              </template>
-              <button type="button" class="btn" data-variant="ghost" x-show="query || filterValue" @click="query=''; filterValue=''">Clear</button>
-            </div>
-
-            <div class="table-container" x-show="filtered.length > 0">
-              <table class="table">
-                <thead>
-                  <tr>
-                    <template x-for="col in columns" :key="col">
-                      <th :aria-sort="sortKey === col ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'">
-                        <button type="button" class="btn -ms-3" data-variant="ghost" data-size="sm" @click="sortBy(col)">
-                          <span x-text="label(col)"></span>
-                          <svg class="lucide lucide-arrow-up-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
-                        </button>
-                      </th>
-                    </template>
-                  </tr>
-                </thead>
-                <tbody>
-                  <template x-for="(row, i) in filtered" :key="row[config.idKey] ?? i">
-                    <tr class="cursor-pointer" tabindex="0" @click="openRow(row)" @keydown.enter="openRow(row)">
-                      <template x-for="col in columns" :key="col">
-                        <td class="max-w-xs">
-                          <template x-if="config.badgeColumns.includes(col) && !isBlank(row[col])">
-                            <span class="badge" :data-variant="badgeVariant(row[col])" x-text="row[col]"></span>
-                          </template>
-                          <template x-if="!(config.badgeColumns.includes(col) && !isBlank(row[col]))">
-                            <span class="block truncate" :class="isBlank(row[col]) && 'text-muted-foreground'" :title="fmt(row[col])" x-text="fmt(row[col])"></span>
-                          </template>
-                        </td>
+                <section class="flex flex-col items-center gap-2 pt-4 text-center">
+                  <div role="group" class="field w-full">
+                    <label :for="`pick-${i}`" class="sr-only" x-text="`Podcast ${i === 0 ? 'A' : 'B'}`"></label>
+                    <select :id="`pick-${i}`" class="select w-full" @change="pick(i, $event.target.value)">
+                      <template x-for="p in podcasts" :key="p.id">
+                        <option :value="p.id" x-text="p.name" :selected="p.id === s.p.id" :disabled="p.id === compared[1 - i].p.id"></option>
                       </template>
-                    </tr>
-                  </template>
-                </tbody>
-              </table>
-            </div>
+                    </select>
+                  </div>
+                  <p class="text-xs text-muted-foreground" x-text="s.p.publisher || '—'"></p>
+                  <h2 :id="`podcast-title-${i}`" class="text-lg font-semibold" x-text="s.p.name"></h2>
+                  <p class="text-sm text-muted-foreground" x-text="frequency(s.p) + ' ' + listText(s.p.categories) + ' podcast'"></p>
+                  <div class="flex items-center gap-1 text-primary" :aria-label="isNum(s.p.rating) ? `Rated ${s.p.rating} out of 5` : 'Not rated yet'" role="img">
+                    <template x-for="n in [1,2,3,4,5]" :key="n">
+                      <span class="relative size-5">
+                        <svg class="absolute inset-0 size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                        <svg x-show="star(s.p.rating, n) === 'full'" class="absolute inset-0 size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                        <svg x-show="star(s.p.rating, n) === 'half'" class="absolute inset-0 size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 18.338a2.1 2.1 0 0 0-.987.244L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16l2.309-4.679A.53.53 0 0 1 12 2"/></svg>
+                      </span>
+                    </template>
+                  </div>
+                  <p class="text-xs text-muted-foreground" x-text="ratingText(s.p)"></p>
+                  <div class="flex flex-wrap justify-center gap-1">
+                    <template x-for="c in s.p.categories" :key="c">
+                      <span class="badge" :data-variant="s.matched.includes(c) ? null : 'outline'" x-text="c"></span>
+                    </template>
+                  </div>
+                  <div class="flex min-h-6 flex-wrap justify-center gap-1">
+                    <span class="badge" x-show="winnerIndex === i">Recommended</span>
+                    <span class="badge" data-variant="destructive" x-show="!s.withinBudget" x-text="`${gbp(s.campaignCost - budget)} over budget`"></span>
+                  </div>
+                </section>
 
-            <section class="empty" x-show="filtered.length === 0">
-              <header>
-                <h3>No matching rows</h3>
-                <p>Try a different search or clear the filter.</p>
-              </header>
-              <footer><button type="button" class="btn" data-variant="outline" @click="query=''; filterValue=''">Clear search</button></footer>
+                <section class="mt-4 border-t pt-2">
+                  <dl class="flex flex-col">
+                    <template x-for="m in shownMetrics" :key="m.key">
+                      <div class="flex items-start justify-between gap-4 border-b py-3 last:border-b-0">
+                        <dt class="text-sm text-muted-foreground">
+                          <span x-text="m.label"></span>
+                          <span class="block text-xs" x-show="!!m.hint" x-text="m.hint ? m.hint(s, $data) : ''"></span>
+                        </dt>
+                        <dd class="flex items-center gap-2 text-right">
+                          <span class="font-semibold tabular-nums" x-text="m.format(s[m.key], $data)"></span>
+                          <span x-show="better(m, i)" class="text-primary" :aria-label="`Better ${m.label.toLowerCase()}`" role="img">
+                            <svg class="lucide lucide-circle-check size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                          </span>
+                          <span x-show="!better(m, i)" class="size-4" aria-hidden="true"></span>
+                        </dd>
+                      </div>
+                    </template>
+                  </dl>
+                  <p x-show="!shownMetrics.length" class="py-6 text-center text-sm text-muted-foreground">No metrics selected. Use Select metrics to add some.</p>
+                </section>
+
+                <section class="pt-2">
+                  <p class="text-sm text-muted-foreground" x-text="s.p.description || 'No description.'"></p>
+                </section>
+              </article>
+            </template>
+          </section>
+
+          <!-- ===== Advertising recommendation panel ===== -->
+          <aside class="card lg:col-span-2" x-show="panelOpen" aria-labelledby="rec-title">
+            <header class="relative pe-10">
+              <h2 id="rec-title">Advertising recommendation</h2>
+              <p x-text="`For a ${weeks}-week campaign with a ${gbp(budget)} budget`"></p>
+              <button type="button" class="btn absolute end-0 top-0" data-variant="ghost" data-size="icon-sm" aria-label="Close recommendation" @click="panelOpen = false">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </header>
+            <section class="flex flex-col gap-6">
+              <div class="rounded-lg bg-accent p-4 text-accent-foreground">
+                <p class="text-sm">Recommended</p>
+                <p class="text-xl font-semibold" x-text="winner ? winner.p.name : 'No clear winner'"></p>
+                <p class="mt-1 text-sm" x-text="summary"></p>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-4">
+                <div>
+                  <dt class="text-sm text-muted-foreground">Estimated cost per week</dt>
+                  <dd class="text-2xl font-semibold tabular-nums" x-text="winner ? gbp(winner.costPerWeek) + ' p/w' : '—'"></dd>
+                </div>
+                <div>
+                  <dt class="text-sm text-muted-foreground" x-text="`Total for ${weeks} weeks`"></dt>
+                  <dd class="text-2xl font-semibold tabular-nums" x-text="winner ? gbp(winner.campaignCost) : '—'"></dd>
+                </div>
+              </dl>
+
+              <div>
+                <h3 class="mb-2 text-sm font-semibold">Why</h3>
+                <ul class="flex flex-col gap-2 text-sm">
+                  <template x-for="r in reasons" :key="r.text">
+                    <li class="flex gap-2">
+                      <span :class="r.good ? 'text-primary' : 'text-destructive'" aria-hidden="true" x-text="r.good ? '✓' : '!'"></span>
+                      <span x-text="r.text"></span>
+                    </li>
+                  </template>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold">Cost trend, last 12 months</h3>
+                <p class="mb-2 text-xs text-muted-foreground">Estimated cost per week (£)</p>
+                <canvas id="cost-chart" class="h-40 aspect-auto" role="img" aria-label="Estimated cost per week over the last 12 months for both podcasts"></canvas>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold">Audience trend, last 12 months</h3>
+                <p class="mb-2 text-xs text-muted-foreground">Listeners per episode</p>
+                <canvas id="audience-chart" class="h-40 aspect-auto" role="img" aria-label="Listeners per episode over the last 12 months for both podcasts"></canvas>
+              </div>
             </section>
-          </div>
-        </section>
+            <footer class="flex flex-wrap gap-2">
+              <button type="button" class="btn" :disabled="!winner" @click="planCampaign()" x-text="winner ? `Plan campaign with ${winner.p.name}` : 'Plan campaign'"></button>
+            </footer>
+          </aside>
+        </div>
+
+        <p class="text-xs text-muted-foreground">Sample data for a prototype. Audience and cost figures are estimates.</p>
       </div>
     </template>
   </div>
 
-  <!-- ===== Row detail sheet ===== -->
-  <dialog id="row-sheet" class="sheet" data-side="right" aria-labelledby="row-sheet-title" onclick="if (event.target === this) this.close()">
+  <!-- ===== Select metrics dialog ===== -->
+  <dialog id="metrics-dialog" class="dialog w-full sm:max-w-md" aria-labelledby="metrics-title" onclick="if (event.target === this) this.close()">
     <div>
       <header>
-        <h2 id="row-sheet-title" x-text="selected ? fmt(selected[config.titleKey]) : ''"></h2>
-        <p x-text="selected ? fmt(selected[config.idKey]) : ''"></p>
+        <h2 id="metrics-title">Select metrics</h2>
+        <p>Choose what to compare. The recommendation always uses all of them.</p>
       </header>
-      <section class="px-4">
-        <dl class="grid gap-4">
-          <template x-for="col in allColumns" :key="col">
-            <div class="grid gap-1">
-              <dt class="text-sm text-muted-foreground" x-text="label(col)"></dt>
-              <dd class="text-sm break-words" x-text="selected ? fmt(selected[col]) : ''"></dd>
-            </div>
-          </template>
-        </dl>
+      <section class="flex flex-col gap-3">
+        <template x-for="m in config.metrics" :key="m.key">
+          <label class="label flex items-center gap-3">
+            <input type="checkbox" class="input" :value="m.key" x-model="metricKeys">
+            <span x-text="m.label"></span>
+          </label>
+        </template>
       </section>
       <footer>
         <button type="button" class="btn" onclick="this.closest('dialog').close()">Done</button>
@@ -423,199 +491,6 @@
       </button>
     </div>
   </dialog>
-
-  <!-- GALLERY:START  Component gallery: copy patterns from here, then delete this whole block in finished prototypes. -->
-  <div class="mx-auto max-w-7xl px-4 pb-12 md:px-6">
-    <details class="rounded-lg border">
-      <summary class="cursor-pointer px-4 py-3 font-medium">Component gallery (delete in finished prototypes)</summary>
-      <div class="grid gap-8 border-t p-4 md:grid-cols-2">
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Buttons</h3>
-          <div class="flex flex-wrap gap-2">
-            <button class="btn">Primary</button>
-            <button class="btn" data-variant="secondary">Secondary</button>
-            <button class="btn" data-variant="outline">Outline</button>
-            <button class="btn" data-variant="ghost">Ghost</button>
-            <button class="btn" data-variant="destructive">Delete</button>
-            <button class="btn" data-variant="link">Link</button>
-            <button class="btn" data-size="sm">Small</button>
-            <button class="btn" data-size="lg">Large</button>
-            <button class="btn" disabled>Disabled</button>
-            <button class="btn" data-variant="outline" data-size="icon" aria-label="Add"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Badges</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge">Default</span>
-            <span class="badge" data-variant="secondary">Secondary</span>
-            <span class="badge" data-variant="destructive">Destructive</span>
-            <span class="badge" data-variant="outline">Outline</span>
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Input and field</h3>
-          <div role="group" class="field">
-            <label for="g-email">Work email</label>
-            <input id="g-email" type="email" placeholder="name@company.com">
-            <p>We'll only use this to send the report.</p>
-          </div>
-          <div role="group" class="field" data-invalid>
-            <label for="g-ref">Reference</label>
-            <input id="g-ref" type="text" aria-invalid="true" aria-describedby="g-ref-error" value="ABC">
-            <p id="g-ref-error" role="alert">References are eight characters long.</p>
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Select (native) and custom select</h3>
-          <label class="label" for="g-native">Priority</label>
-          <select id="g-native" class="select w-48">
-            <option>Low</option><option>Medium</option><option>High</option>
-          </select>
-          <div id="g-select" class="select" data-placeholder="Choose a region">
-            <button type="button" class="w-48" id="g-select-trigger" aria-label="Region" aria-haspopup="listbox" aria-expanded="false" aria-controls="g-select-listbox">
-              <span>Choose a region</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
-            <div id="g-select-popover" data-popover aria-hidden="true">
-              <div role="listbox" id="g-select-listbox" aria-orientation="vertical" aria-labelledby="g-select-trigger">
-                <div role="option" data-value="uk">United Kingdom</div>
-                <div role="option" data-value="eu">Europe</div>
-                <div role="option" data-value="us">North America</div>
-              </div>
-            </div>
-            <input type="hidden" name="region" value="">
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Combobox</h3>
-          <div id="g-combobox" class="combobox w-64">
-            <input type="text" role="combobox" placeholder="Search customers" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Customer" aria-autocomplete="list" aria-expanded="false" aria-controls="g-combobox-listbox"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="combobox-trigger-icon"><path d="m6 9 6 6 6-6"/></svg>
-            <div id="g-combobox-popover" data-popover aria-hidden="true">
-              <div role="listbox" id="g-combobox-listbox" aria-orientation="vertical" data-empty="No customers found.">
-                <div role="option" data-value="Harbour Foods">Harbour Foods</div>
-                <div role="option" data-value="Northgate Studio">Northgate Studio</div>
-                <div role="option" data-value="Fenwick &amp; Co">Fenwick &amp; Co</div>
-              </div>
-            </div>
-            <input type="hidden" name="customer" value="">
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Tabs</h3>
-          <div class="tabs w-full" id="g-tabs">
-            <nav role="tablist" aria-label="Report period" aria-orientation="horizontal">
-              <button type="button" role="tab" id="g-tabs-tab-1" aria-controls="g-tabs-panel-1" aria-selected="true" tabindex="0">This week</button>
-              <button type="button" role="tab" id="g-tabs-tab-2" aria-controls="g-tabs-panel-2" aria-selected="false" tabindex="-1">This month</button>
-            </nav>
-            <div role="tabpanel" id="g-tabs-panel-1" aria-labelledby="g-tabs-tab-1" tabindex="0"><p class="text-sm">Figures for the last seven days.</p></div>
-            <div role="tabpanel" id="g-tabs-panel-2" aria-labelledby="g-tabs-tab-2" tabindex="0" hidden><p class="text-sm">Figures for the calendar month.</p></div>
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Dialog, sheet, dropdown and toast</h3>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('g-dialog').showModal()">Open dialog</button>
-            <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('g-sheet').showModal()">Open sheet</button>
-            <div id="g-dropdown" class="dropdown-menu">
-              <button type="button" id="g-dropdown-trigger" aria-haspopup="menu" aria-controls="g-dropdown-menu" aria-expanded="false" class="btn" data-variant="outline">Actions</button>
-              <div id="g-dropdown-popover" data-popover aria-hidden="true" class="w-40">
-                <div role="menu" id="g-dropdown-menu" aria-labelledby="g-dropdown-trigger">
-                  <div role="menuitem">Edit</div>
-                  <div role="menuitem">Duplicate</div>
-                  <hr role="separator">
-                  <div role="menuitem">Archive</div>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('toaster').toast({category: 'success', title: 'Changes saved', description: 'Your report has been updated.'})">Show toast</button>
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Card</h3>
-          <div class="card">
-            <header>
-              <h2>Monthly summary</h2>
-              <p>Sent on the first working day of each month.</p>
-            </header>
-            <section><p class="text-sm">Card content goes here.</p></section>
-            <footer><button class="btn" data-size="sm">View summary</button></footer>
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3">
-          <h3 class="font-semibold">Empty state and skeleton</h3>
-          <section class="empty rounded-lg border border-dashed">
-            <header>
-              <h3>No saved views</h3>
-              <p>Save a filter to see it here.</p>
-            </header>
-            <footer><button class="btn" data-size="sm">Save current view</button></footer>
-          </section>
-          <div class="flex items-center gap-3">
-            <div class="skeleton size-10 rounded-full"></div>
-            <div class="grid gap-2">
-              <div class="skeleton h-4 w-48"></div>
-              <div class="skeleton h-4 w-32"></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="grid content-start gap-3 md:col-span-2">
-          <h3 class="font-semibold">Table (static)</h3>
-          <div class="table-container">
-            <table class="table">
-              <thead><tr><th>Customer</th><th>Status</th><th class="text-right">Tickets</th></tr></thead>
-              <tbody>
-                <tr><td>Harbour Foods</td><td><span class="badge" data-variant="secondary">Active</span></td><td class="text-right tabular-nums">4</td></tr>
-                <tr><td>Northgate Studio</td><td><span class="badge" data-variant="outline">Trial</span></td><td class="text-right tabular-nums">2</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-    </details>
-
-    <dialog id="g-dialog" class="dialog" aria-labelledby="g-dialog-title" aria-describedby="g-dialog-desc" onclick="if (event.target === this) this.close()">
-      <div class="sm:max-w-sm">
-        <header>
-          <h2 id="g-dialog-title">Rename report</h2>
-          <p id="g-dialog-desc">The new name is shown to everyone in your team.</p>
-        </header>
-        <section>
-          <div role="group" class="field">
-            <label for="g-dialog-name">Report name</label>
-            <input id="g-dialog-name" type="text" value="Weekly support summary">
-          </div>
-        </section>
-        <footer>
-          <button type="button" class="btn" data-variant="outline" onclick="this.closest('dialog').close()">Cancel</button>
-          <button type="button" class="btn" onclick="this.closest('dialog').close()">Save</button>
-        </footer>
-        <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close dialog" onclick="this.closest('dialog').close()"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-      </div>
-    </dialog>
-
-    <dialog id="g-sheet" class="sheet" data-side="right" aria-labelledby="g-sheet-title" onclick="if (event.target === this) this.close()">
-      <div>
-        <header>
-          <h2 id="g-sheet-title">Filters</h2>
-          <p>Narrow down the list.</p>
-        </header>
-        <section class="px-4"><p class="text-sm">Sheet content goes here.</p></section>
-        <footer><button type="button" class="btn" onclick="this.closest('dialog').close()">Apply</button></footer>
-      </div>
-    </dialog>
-  </div>
-  <!-- GALLERY:END -->
 </main>
 
 <ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
@@ -623,71 +498,121 @@
 <!-- ============================ DATA ============================
      Paste the CSV verbatim between the tags (use /add-data). Never retype it. -->
 <script type="text/csv" id="data">
-id,subject,customer,status,priority,channel,created,resolution_hours,csat,agent
-T-1001,Cannot reset password,Harbour Foods,Resolved,High,Email,2026-11-02,4.5,5,Priya Shah
-T-1002,Invoice shows wrong VAT rate,Northgate Studio,Resolved,Medium,Email,2026-11-02,26,4,Tom Ellis
-T-1003,Export to CSV times out on large reports,Fenwick & Co,Open,High,Chat,2026-11-03,,,Priya Shah
-T-1004,Add a second admin to our account,Blue Door Dental,Resolved,Low,Email,2026-11-03,2,5,Aisha Okafor
-T-1005,Dashboard loads slowly in the morning,Harbour Foods,Pending,Medium,Phone,2026-11-04,,,Tom Ellis
-T-1006,Billing,Kestrel Logistics,Closed,Low,Email,2026-11-04,0,3,Aisha Okafor
-T-1007,"After the latest update, the scheduled weekly summary email arrives twice for some team members and not at all for others, even though their notification settings look identical in the admin panel",Marlow Analytics,Open,Urgent,Email,2026-11-05,,,Priya Shah
-T-1008,Single sign-on fails for new starters,Northgate Studio,Resolved,Urgent,Chat,2026-11-06,8,4,Tom Ellis
-T-1009,Question about data retention,Willow Lane Nursery,Resolved,Low,Email,2026-11-06,30.5,5,
-T-1010,Mobile app crashes on upload,Fenwick & Co,Pending,High,Phone,2026-11-07,,,Aisha Okafor
-T-1011,Change company address,Kestrel Logistics,Resolved,Low,Email,2026-11-08,1,,Aisha Okafor
-T-1012,Charged twice in October,Blue Door Dental,Resolved,High,Phone,2026-11-08,6,2,Tom Ellis
-T-1013,Need API rate limit increase,Marlow Analytics,Closed,Medium,Email,2026-11-09,48,4,Priya Shah
-T-1014,Report totals do not match finance system,Harbour Foods,Open,High,Email,2026-11-10,,,Tom Ellis
-T-1015,How do I archive old projects?,Willow Lane Nursery,Resolved,Low,Chat,2026-11-10,0.5,5,Aisha Okafor
-T-1016,Webhook deliveries failing with 500 errors,Ashby Engineering,Resolved,Urgent,Email,2026-11-11,12,3,Priya Shah
-T-1017,Translate interface into Welsh,Ashby Engineering,Closed,Low,Email,2026-11-12,0,,
-T-1018,User locked out after three attempts,Northgate Studio,Resolved,Medium,Phone,2026-11-12,1.5,5,Tom Ellis
-T-1019,Import from spreadsheet skips blank rows,Fenwick & Co,Pending,Medium,Chat,2026-11-13,,,Aisha Okafor
-T-1020,Downgrade plan at renewal,Kestrel Logistics,Resolved,Low,Email,2026-11-14,20,4,Aisha Okafor
-T-1021,Accessibility: screen reader skips filter labels,Marlow Analytics,Open,Medium,Email,2026-11-15,,,Priya Shah
-T-1022,Two-factor codes arrive late,Blue Door Dental,Resolved,High,Chat,2026-11-16,3,4,Tom Ellis
-T-1023,Request for security questionnaire,Ashby Engineering,Resolved,Medium,Email,2026-11-17,72,5,Priya Shah
-T-1024,Calendar sync shows events an hour out,Willow Lane Nursery,Open,Low,Phone,2026-11-18,,,
-T-1025,Cancel subscription,Harbour Foods,Closed,Medium,Email,2026-11-19,5,1,Aisha Okafor
-T-1026,Bulk edit changes the wrong records,Fenwick & Co,Resolved,Urgent,Phone,2026-11-20,9.5,3,Tom Ellis
-T-1027,Feature idea: saved filters,Northgate Studio,Closed,Low,Chat,2026-11-21,0,4,Priya Shah
-T-1028,PDF export cuts off the last column,Marlow Analytics,Pending,Medium,Email,2026-11-22,,,Aisha Okafor
-T-1029,Cannot invite users from a personal email domain,Kestrel Logistics,Resolved,Medium,Chat,2026-11-23,2.5,4,Tom Ellis
-T-1030,,Ashby Engineering,Open,,Email,2026-11-24,,,
+podcast_id,podcast,publisher,categories,description,rating,rating_count,episodes_per_week,month,listeners_per_episode,cost_per_week_gbp
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2025-12,18000,500
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-01,18000,500
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-02,18700,520
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-03,18700,520
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-04,18700,520
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-05,20200,570
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-06,20200,570
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-07,20200,570
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-08,19800,550
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-09,19800,550
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-10,22000,620
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-11,22000,620
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2025-12,160000,3200
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-01,163200,3260
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-02,163200,3260
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-03,172800,3460
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-04,172800,3460
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-05,169600,3390
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-06,169600,3390
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-07,152000,3040
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-08,152000,3040
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-09,182400,3650
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-10,182400,3650
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-11,188800,3780
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2025-12,42000,2020
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-01,44100,2120
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-02,44100,2120
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-03,48300,2320
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-04,48300,2320
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-05,50400,2420
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-06,50400,2420
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-07,46200,2220
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-08,46200,2220
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-09,49600,2380
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-10,52500,2520
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-11,54600,2620
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2025-12,26000,780
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-01,26000,780
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-02,26800,800
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-03,26800,800
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-04,,
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-05,28100,840
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-06,28100,840
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-07,28100,840
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-08,26500,800
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-09,26500,800
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-10,27600,830
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-11,27600,830
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2025-12,61000,1340
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-01,67100,1480
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-02,67100,1480
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-03,67100,1480
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-04,63400,1390
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-05,63400,1390
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-06,59800,1320
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-07,59800,1320
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-08,61000,1340
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-09,61000,1340
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-10,64000,1410
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-11,64000,1410
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2025-12,15000,1170
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-01,15000,1170
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-02,15900,1240
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-03,15900,1240
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-04,15900,1240
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-05,17200,1340
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-06,17200,1340
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-07,17200,1340
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-08,16800,1310
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-09,16800,1310
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-10,16800,1310
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-11,18000,1400
 </script>
 
 <script>
   // ============================ CONFIG ============================
   // Map the CSV columns to the UI. This is the only part to change for new data.
+  // One CSV row = one podcast in one month. Podcast details repeat on every row.
   const CONFIG = {
-    title: "Support overview",
-    tableTitle: "Tickets",
-    idKey: "id",              // unique column, shown under the title in the sheet
-    titleKey: "subject",      // main text column, used as the sheet title
-    columns: ["id", "subject", "customer", "status", "priority", "created"], // table columns; null = all
-    filterBy: "status",       // column for the filter dropdown; null = none
-    badgeColumns: ["status", "priority"],
-    badgeVariants: { Open: "default", Urgent: "destructive", High: "default", Pending: "secondary", Resolved: "outline", Closed: "outline" },
-    chart: { title: "Tickets by status", description: "All tickets in the data", by: "status", type: "bar" }, // null = no chart
-    // KPI cards. Each value is worked out from the rows currently shown (search and filter apply).
-    kpis: (rows, h) => [
-      { label: "Tickets", value: h.num(rows.length), hint: "In the current view" },
-      { label: "Open", value: h.num(h.count(rows, r => r.status === "Open")), hint: `${h.num(h.count(rows, r => r.status === "Pending"))} pending` },
-      { label: "Average resolution", value: h.isNum(h.avg(rows, "resolution_hours")) ? `${h.num(h.avg(rows, "resolution_hours"), 1)} h` : "—", hint: `From ${h.present(rows, "resolution_hours")} tickets with a time` },
-      { label: "Average CSAT", value: h.isNum(h.avg(rows, "csat")) ? `${h.num(h.avg(rows, "csat"), 1)} / 5` : "—", hint: `${h.present(rows, "csat")} ratings` },
+    title: "Compare podcasts",
+    cols: {
+      id: "podcast_id", name: "podcast", publisher: "publisher", categories: "categories", description: "description",
+      rating: "rating", ratingCount: "rating_count", episodesPerWeek: "episodes_per_week",
+      month: "month", listeners: "listeners_per_episode", costPerWeek: "cost_per_week_gbp",
+    },
+    categorySeparator: ";",
+    defaultPair: ["monocle-on-design", "99-invisible"],   // falls back to the first two podcasts
+    brandThemes: ["Health & Fitness", "Sports", "Nutrition", "Running"],
+    weekOptions: [2, 4, 6, 8, 10, 12],
+    defaultWeeks: 6,
+    defaultBudget: 10000,
+    // Metrics shown on each card. better: which way wins. on: shown by default.
+    // s = the podcast's worked-out figures (see stats()), a = the app.
+    metrics: [
+      { key: "campaignCost", label: "Estimated campaign cost", better: "lower", on: true, format: (v, a) => a.gbp(v), hint: (s, a) => `${a.gbp(s.costPerWeek)} a week × ${a.weeks} weeks` },
+      { key: "costPerWeek", label: "Estimated cost per week", better: "lower", on: false, format: (v, a) => a.gbp(v) },
+      { key: "fit", label: "Category match", better: "higher", on: true, format: (v, a) => a.pct(v), hint: (s) => `${s.matched.length} of ${s.p.categories.length} categories match your brand` },
+      { key: "listeners", label: "Listeners per episode", better: "higher", on: true, format: (v, a) => a.num(v), hint: (s, a) => `Latest month, ${a.monthName(s.latestMonth, true)}` },
+      { key: "reach", label: "Campaign reach", better: "higher", on: true, format: (v, a) => a.num(v), hint: (s, a) => `Listens over ${a.weeks} weeks (${s.p.episodesPerWeek ?? "—"} episode${s.p.episodesPerWeek === 1 ? "" : "s"} a week)` },
+      { key: "cpm", label: "Cost per 1,000 listens", better: "lower", on: true, format: (v, a) => a.gbp(v, 2) },
+      { key: "growth", label: "Audience growth", better: "higher", on: true, format: (v, a) => a.pct(v, true), hint: () => "Listeners per episode, last 12 months" },
+      { key: "rating", label: "Listener rating", better: "higher", on: false, format: (v, a) => a.isNum(v) ? `${a.num(v, 1)} / 5` : "—", hint: (s, a) => `${a.num(s.p.ratingCount || 0)} ratings` },
     ],
+    // Metrics that decide the recommendation, one point each. Staying within budget comes first.
+    winnerMetrics: ["cpm", "fit", "reach", "growth"],
   };
 
   // ============================ HELPERS ============================
   const H = {
     isBlank: v => v === null || v === undefined || (typeof v === "string" && v.trim() === ""),
     isNum: v => typeof v === "number" && Number.isFinite(v),
-    count: (rows, fn) => rows.filter(fn).length,
-    present: (rows, key) => rows.filter(r => !H.isBlank(r[key])).length,
-    sum: (rows, key) => rows.reduce((s, r) => s + (H.isNum(r[key]) ? r[key] : 0), 0),
-    avg: (rows, key) => { const v = rows.map(r => r[key]).filter(H.isNum); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; },
     num: (v, dp = 0) => H.isNum(v) ? v.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp }) : "—",
-    groupCount: (rows, key) => rows.reduce((m, r) => { const k = H.isBlank(r[key]) ? "Not set" : String(r[key]); m[k] = (m[k] || 0) + 1; return m; }, {}),
+    last: (arr, key) => { for (let i = arr.length - 1; i >= 0; i--) if (H.isNum(arr[i][key])) return arr[i]; return null; },
+    first: (arr, key) => arr.find(x => H.isNum(x[key])) || null,
   };
 
   // ============================ APP ============================
@@ -695,75 +620,154 @@ T-1030,,Ashby Engineering,Open,,Email,2026-11-24,,,
     Alpine.data("app", () => ({
       config: CONFIG,
       rows: [],
-      allColumns: [],
       parseError: "",
-      query: "",
-      filterValue: "",
-      sortKey: null,
-      sortDir: 1,
-      selected: null,
+      ids: [null, null],
+      weeks: CONFIG.defaultWeeks,
+      budget: CONFIG.defaultBudget,
+      metricKeys: CONFIG.metrics.filter(m => m.on).map(m => m.key),
+      panelOpen: true,
 
       init() {
         const csv = document.getElementById("data").textContent.trim();
-        if (!csv) return;
-        const out = Papa.parse(csv, { header: true, dynamicTyping: true, skipEmptyLines: true });
-        if (out.errors.length) console.warn("CSV parse warnings", out.errors);
-        this.rows = out.data;
-        this.allColumns = out.meta.fields || [];
-        if (!this.rows.length) this.parseError = "The CSV has a header row but no data rows.";
-        this.$nextTick(() => this.drawChart());
-      },
-
-      get columns() {
-        const cols = (this.config.columns || []).filter(c => this.allColumns.includes(c));
-        return cols.length ? cols : this.allColumns;   // fall back to every column if CONFIG doesn't match the CSV
-      },
-
-      get filtered() {
-        const q = this.query.trim().toLowerCase();
-        let out = this.rows.filter(r =>
-          (!this.config.filterBy || !this.filterValue || String(r[this.config.filterBy]) === this.filterValue) &&
-          (!q || this.allColumns.some(c => !H.isBlank(r[c]) && String(r[c]).toLowerCase().includes(q))));
-        if (this.sortKey) {
-          const k = this.sortKey, d = this.sortDir;
-          out = [...out].sort((a, b) => {
-            const x = a[k], y = b[k];
-            if (H.isBlank(x) && H.isBlank(y)) return 0;
-            if (H.isBlank(x)) return 1;            // blanks always last
-            if (H.isBlank(y)) return -1;
-            return (H.isNum(x) && H.isNum(y) ? x - y : String(x).localeCompare(String(y), "en-GB", { numeric: true })) * d;
-          });
+        if (csv) {
+          const out = Papa.parse(csv, { header: true, dynamicTyping: true, skipEmptyLines: true });
+          if (out.errors.length) console.warn("CSV parse warnings", out.errors);
+          this.rows = out.data;
+          if (!this.rows.length) this.parseError = "The CSV has a header row but no data rows.";
         }
+        const known = this.podcasts.map(p => p.id);
+        const pair = CONFIG.defaultPair.filter(id => known.includes(id));
+        this.ids = pair.length === 2 ? pair : known.slice(0, 2);
+        this.$watch("ids", () => this.drawCharts());
+        this.$nextTick(() => this.drawCharts());
+      },
+
+      // One object per podcast, months sorted oldest first
+      get podcasts() {
+        const c = CONFIG.cols, map = new Map();
+        for (const r of this.rows) {
+          const id = H.isBlank(r[c.id]) ? r[c.name] : r[c.id];
+          if (H.isBlank(id)) continue;
+          if (!map.has(id)) map.set(id, {
+            id: String(id), name: H.isBlank(r[c.name]) ? String(id) : String(r[c.name]), publisher: r[c.publisher],
+            categories: H.isBlank(r[c.categories]) ? [] : String(r[c.categories]).split(CONFIG.categorySeparator).map(x => x.trim()).filter(Boolean),
+            description: r[c.description], rating: r[c.rating], ratingCount: r[c.ratingCount], episodesPerWeek: r[c.episodesPerWeek], months: [],
+          });
+          map.get(id).months.push({ month: String(r[c.month] ?? ""), listeners: r[c.listeners], cost: r[c.costPerWeek] });
+        }
+        const list = [...map.values()];
+        list.forEach(p => p.months.sort((a, b) => a.month.localeCompare(b.month)));
+        return list;
+      },
+
+      // Every figure for one podcast, worked out from its rows and the campaign query
+      stats(p) {
+        const lastL = H.last(p.months, "listeners"), firstL = H.first(p.months, "listeners"), lastC = H.last(p.months, "cost");
+        const costPerWeek = lastC ? lastC.cost : null;
+        const listeners = lastL ? lastL.listeners : null;
+        const epw = H.isNum(p.episodesPerWeek) ? p.episodesPerWeek : null;
+        const campaignCost = H.isNum(costPerWeek) ? costPerWeek * this.weeks : null;
+        const reach = H.isNum(listeners) && epw !== null ? listeners * epw * this.weeks : null;
+        const matched = p.categories.filter(x => CONFIG.brandThemes.includes(x));
+        return {
+          p, costPerWeek, campaignCost, listeners, reach, matched,
+          latestMonth: lastL ? lastL.month : null,
+          cpm: H.isNum(campaignCost) && reach ? campaignCost / reach * 1000 : null,
+          fit: p.categories.length ? matched.length / p.categories.length : null,
+          growth: lastL && firstL && firstL.listeners ? lastL.listeners / firstL.listeners - 1 : null,
+          rating: p.rating,
+          withinBudget: !H.isNum(this.budget) || !H.isNum(campaignCost) || campaignCost <= this.budget,
+        };
+      },
+
+      get compared() {
+        return this.ids.map(id => this.podcasts.find(p => p.id === id)).filter(Boolean).map(p => this.stats(p));
+      },
+
+      get shownMetrics() { return CONFIG.metrics.filter(m => this.metricKeys.includes(m.key)); },
+
+      // 0 or 1 if podcast i wins this metric, otherwise false (tie or a missing value)
+      winnerOf(m) {
+        const [a, b] = this.compared;
+        if (!a || !b || !m.better) return null;
+        const x = a[m.key], y = b[m.key];
+        if (!H.isNum(x) || !H.isNum(y) || x === y) return null;
+        return (m.better === "lower" ? x < y : x > y) ? 0 : 1;
+      },
+      better(m, i) { return this.winnerOf(m) === i; },
+
+      get winnerIndex() {
+        const [a, b] = this.compared;
+        if (!a || !b) return null;
+        if (a.withinBudget !== b.withinBudget) return a.withinBudget ? 0 : 1;
+        if (!a.withinBudget && !b.withinBudget) return null;
+        const pts = [0, 0];
+        CONFIG.winnerMetrics.forEach(k => { const w = this.winnerOf(CONFIG.metrics.find(m => m.key === k)); if (w !== null) pts[w]++; });
+        if (pts[0] !== pts[1]) return pts[0] > pts[1] ? 0 : 1;
+        const cpm = this.winnerOf(CONFIG.metrics.find(m => m.key === "cpm"));
+        return cpm;
+      },
+      get winner() { return this.winnerIndex === null ? null : this.compared[this.winnerIndex]; },
+      get loser() { return this.winnerIndex === null ? null : this.compared[1 - this.winnerIndex]; },
+
+      get summary() {
+        const w = this.winner, [a, b] = this.compared;
+        if (!a || !b) return "";
+        if (!w && !a.withinBudget && !b.withinBudget) return `Both podcasts cost more than your ${this.gbp(this.budget)} budget for ${this.weeks} weeks. Try a shorter campaign or a bigger budget.`;
+        if (!w) return "These two are evenly matched on the figures we have.";
+        return `About ${this.num(w.reach)} listens for ${this.gbp(w.campaignCost)} over ${this.weeks} weeks${H.isNum(this.budget) ? `, ${this.gbp(this.budget - w.campaignCost)} under budget` : ""}.`;
+      },
+
+      get reasons() {
+        const w = this.winner, l = this.loser;
+        if (!w || !l) return [];
+        const out = [];
+        if (!l.withinBudget) out.push({ good: true, text: `${l.p.name} would cost ${this.gbp(l.campaignCost)}, ${this.gbp(l.campaignCost - this.budget)} over budget.` });
+        CONFIG.winnerMetrics.forEach(k => {
+          const m = CONFIG.metrics.find(x => x.key === k), win = this.winnerOf(m);
+          if (win === null) return;
+          const good = win === this.winnerIndex;
+          out.push({ good, text: `${good ? "Better" : "Weaker"} ${m.label.toLowerCase()}: ${m.format(w[k], this)} vs ${m.format(l[k], this)}` });
+        });
         return out;
       },
 
-      get kpis() { return this.config.kpis ? this.config.kpis(this.filtered, H) : []; },
-
-      uniqueValues(key) { return [...new Set(this.rows.map(r => r[key]).filter(v => !H.isBlank(v)).map(String))].sort(); },
-      sortBy(col) { this.sortDir = this.sortKey === col ? -this.sortDir : 1; this.sortKey = col; },
-      label(col) { return String(col).replace(/[_-]+/g, " ").replace(/^\w/, c => c.toUpperCase()); },
-      isBlank: H.isBlank,
-      fmt(v) { return H.isBlank(v) ? "—" : H.isNum(v) ? H.num(v, Number.isInteger(v) ? 0 : 1) : String(v); },
-      badgeVariant(v) { const x = this.config.badgeVariants[v] || "secondary"; return x === "default" ? null : x; },  // null = solid primary badge
-
-      openRow(row) { this.selected = row; document.getElementById("row-sheet").showModal(); },
-
-      exportView() {
-        document.getElementById("toaster").toast({ category: "success", title: "Export ready", description: `${this.filtered.length} rows exported (prototype only).` });
+      pick(i, id) { const next = [...this.ids]; next[i] = id; this.ids = next; },
+      openPanel() { this.panelOpen = true; this.$nextTick(() => this.drawCharts()); },
+      planCampaign() {
+        document.getElementById("toaster").toast({ category: "success", title: "Campaign draft created", description: `${this.winner.p.name}, ${this.weeks} weeks, ${this.gbp(this.winner.campaignCost)} (prototype only).` });
       },
 
-      drawChart() {
-        const c = this.config.chart;
-        if (!c || !this.rows.length || !document.getElementById("main-chart") || !window.basecoat?.chart) return;
-        const counts = H.groupCount(this.rows, c.by);
-        const data = Object.entries(counts).map(([k, v]) => ({ label: k, count: v }));
-        window.basecoat.chart("#main-chart", {
-          type: c.type || "bar",
-          labelKey: "label",
-          data,
-          series: { count: { label: "Rows", color: "var(--chart-2)" } },
-          options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },
+      // ----- formatting -----
+      isNum: H.isNum,
+      num: H.num,
+      gbp(v, dp = 0) { return H.isNum(v) ? (v < 0 ? "−£" : "£") + H.num(Math.abs(v), dp) : "—"; },
+      pct(v, signed = false) { return H.isNum(v) ? `${signed && v > 0 ? "+" : ""}${H.num(v * 100)}%` : "—"; },
+      initials(name) {
+        const words = String(name).replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !["on", "the", "and", "of", "a"].includes(w.toLowerCase()));
+        if (/^\d+$/.test(words[0] || "")) return words[0].slice(0, 3);
+        return words.slice(0, 2).map(w => w[0]).join("").toUpperCase();
+      },
+      listText(list) { return list.length < 2 ? (list[0] || "") : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`; },
+      frequency(p) { const e = p.episodesPerWeek; return !H.isNum(e) ? "A" : e === 1 ? "A weekly" : e === 2 ? "A twice-weekly" : `A ${e}-times-a-week`; },
+      ratingText(p) { return H.isNum(p.rating) ? `${H.num(p.ratingCount || 0)} ${p.ratingCount === 1 ? "person" : "people"} rated this podcast` : "No ratings yet"; },
+      star(rating, n) { if (!H.isNum(rating)) return "empty"; const r = Math.round(rating * 2) / 2; return r >= n ? "full" : r >= n - 0.5 ? "half" : "empty"; },
+      monthName(m, long = false) { if (!m) return "—"; const d = new Date(`${m}-01T00:00:00`); return isNaN(d) ? m : d.toLocaleString("en-GB", long ? { month: "long", year: "numeric" } : { month: "short" }); },
+
+      drawCharts() {
+        const [a, b] = this.compared;
+        if (!a || !b || !window.basecoat?.chart || !document.getElementById("cost-chart")) return;
+        const months = [...new Set([...a.p.months, ...b.p.months].map(x => x.month))].sort().slice(-12);
+        const val = (s, m, k) => { const r = s.p.months.find(x => x.month === m); return r && H.isNum(r[k]) ? r[k] : null; };
+        const series = { a: { label: a.p.name, color: "var(--chart-2)" }, b: { label: b.p.name, color: "var(--chart-4)", dataset: { borderDash: [6, 4] } } };
+        const opts = (fmt) => ({ spanGaps: true, elements: { point: { radius: 2 } }, scales: { y: { ticks: { display: true, callback: fmt, maxTicksLimit: 4 } } } });
+        const draw = (id, key, fmt) => window.basecoat.chart(`#${id}`, {
+          type: "line", labelKey: "label", legend: true, series,
+          data: months.map(m => ({ label: this.monthName(m), a: val(a, m, key), b: val(b, m, key) })),
+          options: opts(fmt),
         });
+        draw("cost-chart", "cost", v => this.gbp(v));
+        draw("audience-chart", "listeners", v => H.num(v / 1000) + "k");
       },
     }));
   });
