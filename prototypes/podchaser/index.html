@@ -11,7 +11,7 @@
     (() => {
       try {
         const stored = localStorage.getItem("themeMode");
-        if (stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+        if (stored === "dark") {   // light by default; dark only if chosen with the toggle
           document.documentElement.classList.add("dark");
         }
       } catch (_) {}
@@ -304,7 +304,7 @@
         <!-- ===== Campaign query ===== -->
         <section class="card" aria-labelledby="query-title">
           <header>
-            <h2 id="query-title">Campaign query</h2>
+            <h2 id="query-title" class="text-xl font-semibold">Campaign query</h2>
             <p>Set the campaign length and budget. Every figure below updates to match.</p>
           </header>
           <section class="flex flex-wrap items-end gap-4">
@@ -327,19 +327,33 @@
               </div>
             </div>
             <div class="ms-auto flex gap-2">
-              <button type="button" class="btn" data-variant="outline" onclick="document.getElementById('metrics-dialog').showModal()">
-                <svg class="lucide lucide-sliders-horizontal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>
-                <span x-text="`Select metrics (${shownMetrics.length} of ${config.metrics.length})`"></span>
-              </button>
-              <button type="button" class="btn" x-show="!panelOpen" @click="openPanel()">Show recommendation</button>
+              <div id="metrics-menu" class="dropdown-menu">
+                <button type="button" id="metrics-trigger" aria-haspopup="menu" aria-controls="metrics-list" aria-expanded="false" class="btn" data-variant="outline">
+                  <svg class="lucide lucide-sliders-horizontal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>
+                  <span x-text="`Select metrics (${shownMetrics.length} of ${config.metrics.length})`"></span>
+                </button>
+                <div id="metrics-popover" data-popover aria-hidden="true" class="w-64" data-align="end">
+                  <div role="menu" id="metrics-list" aria-labelledby="metrics-trigger">
+                    <template x-for="m in config.metrics" :key="m.key">
+                      <div role="menuitemcheckbox" :aria-checked="metricKeys.includes(m.key) ? 'true' : 'false'" @click.stop="toggleMetric(m.key)">
+                        <svg data-indicator xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                        <span x-text="m.label"></span>
+                      </div>
+                    </template>
+                    <hr role="separator">
+                    <div role="menuitem" @click="metricKeys = config.metrics.map(m => m.key)">Select all</div>
+                    <div role="menuitem" @click="metricKeys = []">Clear all</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
         </section>
 
-        <div class="grid gap-6" :class="panelOpen ? 'lg:grid-cols-5' : ''">
+        <div class="grid gap-6 lg:grid-cols-5">
 
           <!-- ===== Two podcasts side by side ===== -->
-          <section aria-label="Podcasts being compared" class="grid gap-4 sm:grid-cols-2" :class="panelOpen ? 'lg:col-span-3' : ''">
+          <section aria-label="Podcasts being compared" class="grid gap-4 sm:grid-cols-2 lg:col-span-3">
             <template x-for="(s, i) in compared" :key="i">
               <article class="card gap-0 overflow-hidden pt-0" :aria-labelledby="`podcast-title-${i}`">
                 <div class="h-20 bg-primary"></div>
@@ -408,13 +422,10 @@
           </section>
 
           <!-- ===== Advertising recommendation panel ===== -->
-          <aside class="card lg:col-span-2" x-show="panelOpen" aria-labelledby="rec-title">
-            <header class="relative pe-10">
+          <aside class="card lg:col-span-2" aria-labelledby="rec-title">
+            <header>
               <h2 id="rec-title">Advertising recommendation</h2>
               <p x-text="`For a ${weeks}-week campaign with a ${gbp(budget)} budget`"></p>
-              <button type="button" class="btn absolute end-0 top-0" data-variant="ghost" data-size="icon-sm" aria-label="Close recommendation" @click="panelOpen = false">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-              </button>
             </header>
             <section class="flex flex-col gap-6">
               <div class="rounded-lg bg-accent p-4 text-accent-foreground">
@@ -457,8 +468,10 @@
                 <canvas id="audience-chart" class="h-40 aspect-auto" role="img" aria-label="Listeners per episode over the last 12 months for both podcasts"></canvas>
               </div>
             </section>
-            <footer class="flex flex-wrap gap-2">
-              <button type="button" class="btn" :disabled="!winner" @click="planCampaign()" x-text="winner ? `Plan campaign with ${winner.p.name}` : 'Plan campaign'"></button>
+            <footer class="flex flex-col gap-2">
+              <button type="button" class="btn w-full" data-size="lg" :disabled="!winner" @click="book(winner)" x-text="winner ? `Book campaign with ${winner.p.name}` : 'Book campaign'"></button>
+              <button type="button" class="btn w-full" data-variant="secondary" x-show="loser" @click="book(loser)" x-text="loser ? `Book with ${loser.p.name} instead` : ''"></button>
+              <p class="text-center text-xs text-muted-foreground" x-show="loser && !loser.withinBudget" x-text="loser ? `${loser.p.name} is ${gbp(loser.campaignCost - budget)} over your budget.` : ''"></p>
             </footer>
           </aside>
         </div>
@@ -468,29 +481,6 @@
     </template>
   </div>
 
-  <!-- ===== Select metrics dialog ===== -->
-  <dialog id="metrics-dialog" class="dialog w-full sm:max-w-md" aria-labelledby="metrics-title" onclick="if (event.target === this) this.close()">
-    <div>
-      <header>
-        <h2 id="metrics-title">Select metrics</h2>
-        <p>Choose what to compare. The recommendation always uses all of them.</p>
-      </header>
-      <section class="flex flex-col gap-3">
-        <template x-for="m in config.metrics" :key="m.key">
-          <label class="label flex items-center gap-3">
-            <input type="checkbox" class="input" :value="m.key" x-model="metricKeys">
-            <span x-text="m.label"></span>
-          </label>
-        </template>
-      </section>
-      <footer>
-        <button type="button" class="btn" onclick="this.closest('dialog').close()">Done</button>
-      </footer>
-      <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close" onclick="this.closest('dialog').close()">
-        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-  </dialog>
 </main>
 
 <ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
@@ -625,7 +615,6 @@ matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Profession
       weeks: CONFIG.defaultWeeks,
       budget: CONFIG.defaultBudget,
       metricKeys: CONFIG.metrics.filter(m => m.on).map(m => m.key),
-      panelOpen: true,
 
       init() {
         const csv = document.getElementById("data").textContent.trim();
@@ -732,10 +721,11 @@ matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Profession
         return out;
       },
 
+      toggleMetric(k) { this.metricKeys = this.metricKeys.includes(k) ? this.metricKeys.filter(x => x !== k) : CONFIG.metrics.map(m => m.key).filter(x => x === k || this.metricKeys.includes(x)); },
       pick(i, id) { const next = [...this.ids]; next[i] = id; this.ids = next; },
-      openPanel() { this.panelOpen = true; this.$nextTick(() => this.drawCharts()); },
-      planCampaign() {
-        document.getElementById("toaster").toast({ category: "success", title: "Campaign draft created", description: `${this.winner.p.name}, ${this.weeks} weeks, ${this.gbp(this.winner.campaignCost)} (prototype only).` });
+      book(s) {
+        if (!s) return;
+        document.getElementById("toaster").toast({ category: "success", title: "Campaign booking started", description: `${s.p.name}, ${this.weeks} weeks, ${this.gbp(s.campaignCost)} (prototype only).` });
       },
 
       // ----- formatting -----
@@ -759,7 +749,7 @@ matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Profession
         if (!a || !b || !window.basecoat?.chart || !document.getElementById("cost-chart")) return;
         const months = [...new Set([...a.p.months, ...b.p.months].map(x => x.month))].sort().slice(-12);
         const val = (s, m, k) => { const r = s.p.months.find(x => x.month === m); return r && H.isNum(r[k]) ? r[k] : null; };
-        const series = { a: { label: a.p.name, color: "var(--chart-2)" }, b: { label: b.p.name, color: "var(--chart-4)", dataset: { borderDash: [6, 4] } } };
+        const series = { a: { label: a.p.name, color: "var(--primary)" }, b: { label: b.p.name, color: "var(--chart-2)", dataset: { borderDash: [6, 4] } } };
         const opts = (fmt) => ({ spanGaps: true, elements: { point: { radius: 2 } }, scales: { y: { ticks: { display: true, callback: fmt, maxTicksLimit: 4 } } } });
         const draw = (id, key, fmt) => window.basecoat.chart(`#${id}`, {
           type: "line", labelKey: "label", legend: true, series,
