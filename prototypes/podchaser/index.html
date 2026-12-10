@@ -305,7 +305,7 @@
         <section class="card relative z-10 overflow-visible" aria-labelledby="query-title">
           <header>
             <h2 id="query-title" class="text-xl font-semibold">Campaign query</h2>
-            <p>Set the campaign length and budget. Every figure below updates to match.</p>
+            <p>Set the campaign length, budget and brand themes. Every figure below updates to match.</p>
           </header>
           <section class="flex flex-wrap items-end gap-4">
             <div role="group" class="field w-40">
@@ -320,10 +320,18 @@
               <label for="budget">Campaign budget (£)</label>
               <input id="budget" class="input w-full tabular-nums" type="number" min="0" step="500" x-model.number="budget">
             </div>
-            <div class="flex flex-col gap-2">
-              <span class="text-sm font-medium">Brand themes</span>
-              <div class="flex flex-wrap gap-1">
-                <template x-for="t in config.brandThemes" :key="t"><span class="badge" data-variant="secondary" x-text="t"></span></template>
+            <div role="group" aria-labelledby="themes-label" class="order-last flex w-full flex-col gap-2 border-t pt-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span id="themes-label" class="text-sm font-medium">Brand themes</span>
+                <span class="text-xs text-muted-foreground" x-text="`${themes.length} selected. Podcasts in these categories score higher on category match.`"></span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="t in allCategories" :key="t">
+                  <button type="button" class="btn rounded-full" data-size="sm" :data-variant="themes.includes(t) ? null : 'outline'" :aria-pressed="themes.includes(t) ? 'true' : 'false'" @click="toggleTheme(t)">
+                    <svg x-show="themes.includes(t)" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    <span x-text="t"></span>
+                  </button>
+                </template>
               </div>
             </div>
             <div class="ms-auto flex gap-2">
@@ -576,7 +584,7 @@ matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Profession
     },
     categorySeparator: ";",
     defaultPair: ["monocle-on-design", "99-invisible"],   // falls back to the first two podcasts
-    brandThemes: ["Health & Fitness", "Sports", "Nutrition", "Running"],
+    brandThemes: ["Health & Fitness", "Sports", "Nutrition", "Running"],   // selected by default; every category in the data can be picked
     weekOptions: [2, 4, 6, 8, 10, 12],
     defaultWeeks: 6,
     defaultBudget: 10000,
@@ -614,6 +622,7 @@ matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Profession
       ids: [null, null],
       weeks: CONFIG.defaultWeeks,
       budget: CONFIG.defaultBudget,
+      themes: [...CONFIG.brandThemes],
       metricKeys: CONFIG.metrics.filter(m => m.on).map(m => m.key),
 
       init() {
@@ -657,7 +666,7 @@ matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Profession
         const epw = H.isNum(p.episodesPerWeek) ? p.episodesPerWeek : null;
         const campaignCost = H.isNum(costPerWeek) ? costPerWeek * this.weeks : null;
         const reach = H.isNum(listeners) && epw !== null ? listeners * epw * this.weeks : null;
-        const matched = p.categories.filter(x => CONFIG.brandThemes.includes(x));
+        const matched = p.categories.filter(x => this.themes.includes(x));
         return {
           p, costPerWeek, campaignCost, listeners, reach, matched,
           latestMonth: lastL ? lastL.month : null,
@@ -721,6 +730,8 @@ matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Profession
         return out;
       },
 
+      get allCategories() { return [...new Set([...CONFIG.brandThemes, ...this.podcasts.flatMap(p => p.categories)])].sort((a, b) => a.localeCompare(b, "en-GB")); },
+      toggleTheme(t) { this.themes = this.themes.includes(t) ? this.themes.filter(x => x !== t) : [...this.themes, t]; },
       toggleMetric(k) { this.metricKeys = this.metricKeys.includes(k) ? this.metricKeys.filter(x => x !== k) : CONFIG.metrics.map(m => m.key).filter(x => x === k || this.metricKeys.includes(x)); },
       pick(i, id) { const next = [...this.ids]; next[i] = id; this.ids = next; },
       book(s) {
