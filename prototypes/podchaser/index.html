@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Podchaser · NP</title>
+
+  <!-- Dark mode: apply the saved choice before anything paints (Basecoat theme-switcher pattern) -->
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem("themeMode");
+        if (stored === "dark") {   // light by default; dark only if chosen with the toggle
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- LIBS:START (pinned versions; see docs/publishing.md to switch to /vendor) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/chart.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.7.1/papaparse.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" defer></script>
+  <!-- LIBS:END -->
+
+  <!-- Basecoat + Tailwind glue. Do not edit: maps class-based dark mode and keeps Basecoat borders after Tailwind's reset. -->
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @layer base {
+      *, ::before, ::after { border-color: var(--border); }
+    }
+  </style>
+  <style>[x-cloak] { display: none !important; }</style>
+
+  <!-- THEME:START (generated from theme/tweakcn.css by /apply-theme; do not edit by hand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap">
+  <style type="text/tailwindcss">
+    :root {
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.1450 0 0);
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.1450 0 0);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.1450 0 0);
+      --primary: oklch(0.4675 0.2223 307.4708);
+      --primary-foreground: oklch(0.9850 0 0);
+      --secondary: oklch(0.9740 0.0040 286.3258);
+      --secondary-foreground: oklch(0.2046 0 0);
+      --muted: oklch(0.9700 0 0);
+      --muted-foreground: oklch(0.5560 0 0);
+      --accent: oklch(0.9740 0.0040 286.3258);
+      --accent-foreground: oklch(0.2046 0 0);
+      --destructive: oklch(0.5770 0.2450 27.3250);
+      --destructive-foreground: oklch(1 0 0);
+      --border: oklch(0.9220 0 0);
+      --input: oklch(0.9220 0 0);
+      --ring: oklch(0.7080 0 0);
+      --chart-1: oklch(0.8100 0.1000 252);
+      --chart-2: oklch(0.6200 0.1900 260);
+      --chart-3: oklch(0.5500 0.2200 263);
+      --chart-4: oklch(0.4900 0.2200 264);
+      --chart-5: oklch(0.4200 0.1800 266);
+      --radius: 0.625rem;
+      --sidebar: oklch(0.9850 0 0);
+      --sidebar-foreground: oklch(0.1450 0 0);
+      --sidebar-primary: oklch(0.2050 0 0);
+      --sidebar-primary-foreground: oklch(0.9850 0 0);
+      --sidebar-accent: oklch(0.9700 0 0);
+      --sidebar-accent-foreground: oklch(0.2050 0 0);
+      --sidebar-border: oklch(0.9220 0 0);
+      --sidebar-ring: oklch(0.7080 0 0);
+      --font-sans: Montserrat, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Playfair Display, ui-serif, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --shadow-color: oklch(0 0 0);
+      --shadow-opacity: 0.1;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-offset-x: 0;
+      --shadow-offset-y: 1px;
+      --letter-spacing: 0em;
+      --spacing: 0.25rem;
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+      --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+      --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+      --tracking-normal: 0em;
+    }
+
+    .dark {
+      --background: oklch(0.1450 0 0);
+      --foreground: oklch(0.9850 0 0);
+      --card: oklch(0.2050 0 0);
+      --card-foreground: oklch(0.9850 0 0);
+      --popover: oklch(0.2690 0 0);
+      --popover-foreground: oklch(0.9850 0 0);
+      --primary: oklch(0.9220 0 0);
+      --primary-foreground: oklch(0.2050 0 0);
+      --secondary: oklch(0.2690 0 0);
+      --secondary-foreground: oklch(0.9850 0 0);
+      --muted: oklch(0.2690 0 0);
+      --muted-foreground: oklch(0.7080 0 0);
+      --accent: oklch(0.3710 0 0);
+      --accent-foreground: oklch(0.9850 0 0);
+      --destructive: oklch(0.7040 0.1910 22.2160);
+      --destructive-foreground: oklch(0.9850 0 0);
+      --border: oklch(0.2750 0 0);
+      --input: oklch(0.3250 0 0);
+      --ring: oklch(0.5560 0 0);
+      --chart-1: oklch(0.8100 0.1000 252);
+      --chart-2: oklch(0.6200 0.1900 260);
+      --chart-3: oklch(0.5500 0.2200 263);
+      --chart-4: oklch(0.4900 0.2200 264);
+      --chart-5: oklch(0.4200 0.1800 266);
+      --radius: 0.625rem;
+      --sidebar: oklch(0.2050 0 0);
+      --sidebar-foreground: oklch(0.9850 0 0);
+      --sidebar-primary: oklch(0.4880 0.2430 264.3760);
+      --sidebar-primary-foreground: oklch(0.9850 0 0);
+      --sidebar-accent: oklch(0.2690 0 0);
+      --sidebar-accent-foreground: oklch(0.9850 0 0);
+      --sidebar-border: oklch(0.2750 0 0);
+      --sidebar-ring: oklch(0.4390 0 0);
+      --font-sans: Montserrat, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Playfair Display, ui-serif, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --shadow-color: oklch(0 0 0);
+      --shadow-opacity: 0.1;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-offset-x: 0;
+      --shadow-offset-y: 1px;
+      --letter-spacing: 0em;
+      --spacing: 0.25rem;
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+      --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+      --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    }
+
+    @theme inline {
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-card: var(--card);
+      --color-card-foreground: var(--card-foreground);
+      --color-popover: var(--popover);
+      --color-popover-foreground: var(--popover-foreground);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-secondary: var(--secondary);
+      --color-secondary-foreground: var(--secondary-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-destructive: var(--destructive);
+      --color-destructive-foreground: var(--destructive-foreground);
+      --color-border: var(--border);
+      --color-input: var(--input);
+      --color-ring: var(--ring);
+      --color-chart-1: var(--chart-1);
+      --color-chart-2: var(--chart-2);
+      --color-chart-3: var(--chart-3);
+      --color-chart-4: var(--chart-4);
+      --color-chart-5: var(--chart-5);
+      --color-sidebar: var(--sidebar);
+      --color-sidebar-foreground: var(--sidebar-foreground);
+      --color-sidebar-primary: var(--sidebar-primary);
+      --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+      --color-sidebar-accent: var(--sidebar-accent);
+      --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+      --color-sidebar-border: var(--sidebar-border);
+      --color-sidebar-ring: var(--sidebar-ring);
+
+      --font-sans: var(--font-sans);
+      --font-mono: var(--font-mono);
+      --font-serif: var(--font-serif);
+
+      --radius-sm: calc(var(--radius) - 4px);
+      --radius-md: calc(var(--radius) - 2px);
+      --radius-lg: var(--radius);
+      --radius-xl: calc(var(--radius) + 4px);
+
+      --shadow-2xs: var(--shadow-2xs);
+      --shadow-xs: var(--shadow-xs);
+      --shadow-sm: var(--shadow-sm);
+      --shadow: var(--shadow);
+      --shadow-md: var(--shadow-md);
+      --shadow-lg: var(--shadow-lg);
+      --shadow-xl: var(--shadow-xl);
+      --shadow-2xl: var(--shadow-2xl);
+
+      --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+      --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+      --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+      --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+      --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+    }
+
+    body {
+      letter-spacing: var(--tracking-normal);
+    }
+  </style>
+  <!-- THEME:END -->
+</head>
+<body class="bg-background text-foreground">
+
+<!-- ============================ APP LAYOUT ============================
+     Sidebar + header + main. For a single-feature prototype, delete the
+     <aside> and keep <main>. -->
+<aside id="sidebar" class="sidebar" data-side="left" aria-hidden="false">
+  <nav aria-label="Main navigation">
+    <header>
+      <a href="#" class="flex items-center gap-2 px-2 py-1.5 font-semibold">
+        <span class="flex size-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground" aria-hidden="true">NP</span>
+        <span>Podchaser</span>
+      </a>
+    </header>
+    <section class="scrollbar scrollbar-thin">
+      <div role="group" aria-labelledby="nav-group-main">
+        <h3 id="nav-group-main">Workspace</h3>
+        <ul>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-layout-dashboard" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Discover</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" aria-current="page">
+              <svg class="lucide lucide-inbox" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></svg>
+              <span>Compare</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+              <span>Campaigns</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <footer>
+      <a href="../../index.html" class="btn w-full justify-start" data-variant="ghost" data-size="sm">← All prototypes</a>
+    </footer>
+  </nav>
+</aside>
+
+<main class="min-h-screen" x-data="app" x-cloak>
+  <header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background px-4">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-controls="sidebar" aria-label="Toggle sidebar" onclick="document.getElementById('sidebar')?.toggle()">
+      <svg class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+    </button>
+    <h1 class="text-base font-semibold" x-text="config.title"></h1>
+    <div class="ms-auto flex items-center gap-2">
+      <span class="badge" data-variant="outline">Sample data</span>
+      <button type="button" onclick="window.basecoat.theme.toggle()" class="btn" data-variant="outline" data-size="icon-sm">
+        <span class="sr-only dark:hidden">Switch to dark mode</span>
+        <span class="sr-only hidden dark:inline">Switch to light mode</span>
+        <span class="hidden dark:block"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        <span class="block dark:hidden"><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 p-4 md:p-6">
+
+    <!-- ===== Empty state: fewer than two podcasts in the data ===== -->
+    <template x-if="podcasts.length < 2">
+      <section class="empty rounded-lg border border-dashed">
+        <header>
+          <figure><svg class="lucide lucide-podcast" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.85 18.58a9 9 0 1 0-9.7 0"/><path d="M8 14a5 5 0 1 1 8 0"/><circle cx="12" cy="11" r="1"/><path d="M13 17a1 1 0 1 0-2 0l.5 4.5a.5.5 0 1 0 1 0Z"/></svg></figure>
+          <h3>Pick two podcasts to compare</h3>
+          <p x-text="parseError || (podcasts.length === 1 ? 'Only one podcast is in the data. Add another to compare them side by side.' : 'Paste a podcast CSV into the data block at the bottom of this file.')"></p>
+        </header>
+      </section>
+    </template>
+
+    <template x-if="podcasts.length >= 2">
+      <div class="flex flex-col gap-6">
+
+        <!-- ===== Campaign query ===== -->
+        <section class="card" aria-labelledby="query-title">
+          <header>
+            <h2 id="query-title" class="text-xl font-semibold">Campaign query</h2>
+            <p>Set the campaign length and budget. Every figure below updates to match.</p>
+          </header>
+          <section class="flex flex-wrap items-end gap-4">
+            <div role="group" class="field w-40">
+              <label for="weeks">Campaign length</label>
+              <select id="weeks" class="select w-full" x-model.number="weeks">
+                <template x-for="w in config.weekOptions" :key="w">
+                  <option :value="w" x-text="`${w} weeks`" :selected="w === weeks"></option>
+                </template>
+              </select>
+            </div>
+            <div role="group" class="field w-44">
+              <label for="budget">Campaign budget (£)</label>
+              <input id="budget" class="input w-full tabular-nums" type="number" min="0" step="500" x-model.number="budget">
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="text-sm font-medium">Brand themes</span>
+              <div class="flex flex-wrap gap-1">
+                <template x-for="t in config.brandThemes" :key="t"><span class="badge" data-variant="secondary" x-text="t"></span></template>
+              </div>
+            </div>
+            <div class="ms-auto flex gap-2">
+              <div id="metrics-menu" class="dropdown-menu">
+                <button type="button" id="metrics-trigger" aria-haspopup="menu" aria-controls="metrics-list" aria-expanded="false" class="btn" data-variant="outline">
+                  <svg class="lucide lucide-sliders-horizontal" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>
+                  <span x-text="`Select metrics (${shownMetrics.length} of ${config.metrics.length})`"></span>
+                </button>
+                <div id="metrics-popover" data-popover aria-hidden="true" class="w-64" data-align="end">
+                  <div role="menu" id="metrics-list" aria-labelledby="metrics-trigger">
+                    <template x-for="m in config.metrics" :key="m.key">
+                      <div role="menuitemcheckbox" :aria-checked="metricKeys.includes(m.key) ? 'true' : 'false'" @click.stop="toggleMetric(m.key)">
+                        <svg data-indicator xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                        <span x-text="m.label"></span>
+                      </div>
+                    </template>
+                    <hr role="separator">
+                    <div role="menuitem" @click="metricKeys = config.metrics.map(m => m.key)">Select all</div>
+                    <div role="menuitem" @click="metricKeys = []">Clear all</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <div class="grid gap-6 lg:grid-cols-5">
+
+          <!-- ===== Two podcasts side by side ===== -->
+          <section aria-label="Podcasts being compared" class="grid gap-4 sm:grid-cols-2 lg:col-span-3">
+            <template x-for="(s, i) in compared" :key="i">
+              <article class="card gap-0 overflow-hidden pt-0" :aria-labelledby="`podcast-title-${i}`">
+                <div class="h-20 bg-primary"></div>
+                <div class="-mt-14 flex justify-center">
+                  <div class="flex size-28 items-center justify-center rounded-lg border-4 border-background bg-muted text-3xl font-bold text-muted-foreground shadow-md" aria-hidden="true" x-text="initials(s.p.name)"></div>
+                </div>
+                <section class="flex flex-col items-center gap-2 pt-4 text-center">
+                  <div role="group" class="field w-full">
+                    <label :for="`pick-${i}`" class="sr-only" x-text="`Podcast ${i === 0 ? 'A' : 'B'}`"></label>
+                    <select :id="`pick-${i}`" class="select w-full" @change="pick(i, $event.target.value)">
+                      <template x-for="p in podcasts" :key="p.id">
+                        <option :value="p.id" x-text="p.name" :selected="p.id === s.p.id" :disabled="p.id === compared[1 - i].p.id"></option>
+                      </template>
+                    </select>
+                  </div>
+                  <p class="text-xs text-muted-foreground" x-text="s.p.publisher || '—'"></p>
+                  <h2 :id="`podcast-title-${i}`" class="text-lg font-semibold" x-text="s.p.name"></h2>
+                  <p class="text-sm text-muted-foreground" x-text="frequency(s.p) + ' ' + listText(s.p.categories) + ' podcast'"></p>
+                  <div class="flex items-center gap-1 text-primary" :aria-label="isNum(s.p.rating) ? `Rated ${s.p.rating} out of 5` : 'Not rated yet'" role="img">
+                    <template x-for="n in [1,2,3,4,5]" :key="n">
+                      <span class="relative size-5">
+                        <svg class="absolute inset-0 size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                        <svg x-show="star(s.p.rating, n) === 'full'" class="absolute inset-0 size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>
+                        <svg x-show="star(s.p.rating, n) === 'half'" class="absolute inset-0 size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 18.338a2.1 2.1 0 0 0-.987.244L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16l2.309-4.679A.53.53 0 0 1 12 2"/></svg>
+                      </span>
+                    </template>
+                  </div>
+                  <p class="text-xs text-muted-foreground" x-text="ratingText(s.p)"></p>
+                  <div class="flex flex-wrap justify-center gap-1">
+                    <template x-for="c in s.p.categories" :key="c">
+                      <span class="badge" :data-variant="s.matched.includes(c) ? null : 'outline'" x-text="c"></span>
+                    </template>
+                  </div>
+                  <div class="flex min-h-6 flex-wrap justify-center gap-1">
+                    <span class="badge" x-show="winnerIndex === i">Recommended</span>
+                    <span class="badge" data-variant="destructive" x-show="!s.withinBudget" x-text="`${gbp(s.campaignCost - budget)} over budget`"></span>
+                  </div>
+                </section>
+
+                <section class="mt-4 border-t pt-2">
+                  <dl class="flex flex-col">
+                    <template x-for="m in shownMetrics" :key="m.key">
+                      <div class="flex items-start justify-between gap-4 border-b py-3 last:border-b-0">
+                        <dt class="text-sm text-muted-foreground">
+                          <span x-text="m.label"></span>
+                          <span class="block text-xs" x-show="!!m.hint" x-text="m.hint ? m.hint(s, $data) : ''"></span>
+                        </dt>
+                        <dd class="flex items-center gap-2 text-right">
+                          <span class="font-semibold tabular-nums" x-text="m.format(s[m.key], $data)"></span>
+                          <span x-show="better(m, i)" class="text-primary" :aria-label="`Better ${m.label.toLowerCase()}`" role="img">
+                            <svg class="lucide lucide-circle-check size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                          </span>
+                          <span x-show="!better(m, i)" class="size-4" aria-hidden="true"></span>
+                        </dd>
+                      </div>
+                    </template>
+                  </dl>
+                  <p x-show="!shownMetrics.length" class="py-6 text-center text-sm text-muted-foreground">No metrics selected. Use Select metrics to add some.</p>
+                </section>
+
+                <section class="pt-2">
+                  <p class="text-sm text-muted-foreground" x-text="s.p.description || 'No description.'"></p>
+                </section>
+              </article>
+            </template>
+          </section>
+
+          <!-- ===== Advertising recommendation panel ===== -->
+          <aside class="card lg:col-span-2" aria-labelledby="rec-title">
+            <header>
+              <h2 id="rec-title">Advertising recommendation</h2>
+              <p x-text="`For a ${weeks}-week campaign with a ${gbp(budget)} budget`"></p>
+            </header>
+            <section class="flex flex-col gap-6">
+              <div class="rounded-lg bg-accent p-4 text-accent-foreground">
+                <p class="text-sm">Recommended</p>
+                <p class="text-xl font-semibold" x-text="winner ? winner.p.name : 'No clear winner'"></p>
+                <p class="mt-1 text-sm" x-text="summary"></p>
+              </div>
+
+              <dl class="grid grid-cols-2 gap-4">
+                <div>
+                  <dt class="text-sm text-muted-foreground">Estimated cost per week</dt>
+                  <dd class="text-2xl font-semibold tabular-nums" x-text="winner ? gbp(winner.costPerWeek) + ' p/w' : '—'"></dd>
+                </div>
+                <div>
+                  <dt class="text-sm text-muted-foreground" x-text="`Total for ${weeks} weeks`"></dt>
+                  <dd class="text-2xl font-semibold tabular-nums" x-text="winner ? gbp(winner.campaignCost) : '—'"></dd>
+                </div>
+              </dl>
+
+              <div>
+                <h3 class="mb-2 text-sm font-semibold">Why</h3>
+                <ul class="flex flex-col gap-2 text-sm">
+                  <template x-for="r in reasons" :key="r.text">
+                    <li class="flex gap-2">
+                      <span :class="r.good ? 'text-primary' : 'text-destructive'" aria-hidden="true" x-text="r.good ? '✓' : '!'"></span>
+                      <span x-text="r.text"></span>
+                    </li>
+                  </template>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold">Cost trend, last 12 months</h3>
+                <p class="mb-2 text-xs text-muted-foreground">Estimated cost per week (£)</p>
+                <canvas id="cost-chart" class="h-40 aspect-auto" role="img" aria-label="Estimated cost per week over the last 12 months for both podcasts"></canvas>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold">Audience trend, last 12 months</h3>
+                <p class="mb-2 text-xs text-muted-foreground">Listeners per episode</p>
+                <canvas id="audience-chart" class="h-40 aspect-auto" role="img" aria-label="Listeners per episode over the last 12 months for both podcasts"></canvas>
+              </div>
+            </section>
+            <footer class="flex flex-col gap-2">
+              <button type="button" class="btn w-full" data-size="lg" :disabled="!winner" @click="book(winner)" x-text="winner ? `Book campaign with ${winner.p.name}` : 'Book campaign'"></button>
+              <button type="button" class="btn w-full" data-variant="secondary" x-show="loser" @click="book(loser)" x-text="loser ? `Book with ${loser.p.name} instead` : ''"></button>
+              <p class="text-center text-xs text-muted-foreground" x-show="loser && !loser.withinBudget" x-text="loser ? `${loser.p.name} is ${gbp(loser.campaignCost - budget)} over your budget.` : ''"></p>
+            </footer>
+          </aside>
+        </div>
+
+        <p class="text-xs text-muted-foreground">Sample data for a prototype. Audience and cost figures are estimates.</p>
+      </div>
+    </template>
+  </div>
+
+</main>
+
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+
+<!-- ============================ DATA ============================
+     Paste the CSV verbatim between the tags (use /add-data). Never retype it. -->
+<script type="text/csv" id="data">
+podcast_id,podcast,publisher,categories,description,rating,rating_count,episodes_per_week,month,listeners_per_episode,cost_per_week_gbp
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2025-12,18000,500
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-01,18000,500
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-02,18700,520
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-03,18700,520
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-04,18700,520
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-05,20200,570
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-06,20200,570
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-07,20200,570
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-08,19800,550
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-09,19800,550
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-10,22000,620
+monocle-on-design,Monocle on Design,Monocle,Arts; Design; Business,"Everything you need to know about the world of design, from furniture to fashion and craft to architecture.",5,1,1,2026-11,22000,620
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2025-12,160000,3200
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-01,163200,3260
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-02,163200,3260
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-03,172800,3460
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-04,172800,3460
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-05,169600,3390
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-06,169600,3390
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-07,152000,3040
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-08,152000,3040
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-09,182400,3650
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-10,182400,3650
+99-invisible,99% Invisible,Roman Mars,Arts; Design; Society & Culture,"A weekly exploration of the process and power of design and architecture, from award-winning producer Roman Mars.",4.6,278,1,2026-11,188800,3780
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2025-12,42000,2020
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-01,44100,2120
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-02,44100,2120
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-03,48300,2320
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-04,48300,2320
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-05,50400,2420
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-06,50400,2420
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-07,46200,2220
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-08,46200,2220
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-09,49600,2380
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-10,52500,2520
+stride-talk,Stride Talk,Fieldhouse Audio,Health & Fitness; Running; Sports,"Coaches and everyday runners on training plans, kit and getting to the start line without injury.",4.7,1204,2,2026-11,54600,2620
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2025-12,26000,780
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-01,26000,780
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-02,26800,800
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-03,26800,800
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-04,,
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-05,28100,840
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-06,28100,840
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-07,28100,840
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-08,26500,800
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-09,26500,800
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-10,27600,830
+the-recovery-room,The Recovery Room,Northline Media,Health & Fitness; Nutrition; Sports,"Sports scientists explain sleep, rest days and recovery, with practical tips for amateur athletes.",4.4,356,1,2026-11,27600,830
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2025-12,61000,1340
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-01,67100,1480
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-02,67100,1480
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-03,67100,1480
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-04,63400,1390
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-05,63400,1390
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-06,59800,1320
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-07,59800,1320
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-08,61000,1340
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-09,61000,1340
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-10,64000,1410
+fuel-and-form,Fuel & Form,Bright Kettle,Nutrition; Health & Fitness; Food,"Straight talk on diets, supplements and eating for performance, minus the fads.",4.2,689,1,2026-11,64000,1410
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2025-12,15000,1170
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-01,15000,1170
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-02,15900,1240
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-03,15900,1240
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-04,15900,1240
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-05,17200,1340
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-06,17200,1340
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-07,17200,1340
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-08,16800,1310
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-09,16800,1310
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-10,16800,1310
+matchday-minds,Matchday Minds,Halftime Studios,Sports; Mental Health,"Professional athletes talk about pressure, setbacks and the mental side of sport.",,0,3,2026-11,18000,1400
+</script>
+
+<script>
+  // ============================ CONFIG ============================
+  // Map the CSV columns to the UI. This is the only part to change for new data.
+  // One CSV row = one podcast in one month. Podcast details repeat on every row.
+  const CONFIG = {
+    title: "Compare podcasts",
+    cols: {
+      id: "podcast_id", name: "podcast", publisher: "publisher", categories: "categories", description: "description",
+      rating: "rating", ratingCount: "rating_count", episodesPerWeek: "episodes_per_week",
+      month: "month", listeners: "listeners_per_episode", costPerWeek: "cost_per_week_gbp",
+    },
+    categorySeparator: ";",
+    defaultPair: ["monocle-on-design", "99-invisible"],   // falls back to the first two podcasts
+    brandThemes: ["Health & Fitness", "Sports", "Nutrition", "Running"],
+    weekOptions: [2, 4, 6, 8, 10, 12],
+    defaultWeeks: 6,
+    defaultBudget: 10000,
+    // Metrics shown on each card. better: which way wins. on: shown by default.
+    // s = the podcast's worked-out figures (see stats()), a = the app.
+    metrics: [
+      { key: "campaignCost", label: "Estimated campaign cost", better: "lower", on: true, format: (v, a) => a.gbp(v), hint: (s, a) => `${a.gbp(s.costPerWeek)} a week × ${a.weeks} weeks` },
+      { key: "costPerWeek", label: "Estimated cost per week", better: "lower", on: false, format: (v, a) => a.gbp(v) },
+      { key: "fit", label: "Category match", better: "higher", on: true, format: (v, a) => a.pct(v), hint: (s) => `${s.matched.length} of ${s.p.categories.length} categories match your brand` },
+      { key: "listeners", label: "Listeners per episode", better: "higher", on: true, format: (v, a) => a.num(v), hint: (s, a) => `Latest month, ${a.monthName(s.latestMonth, true)}` },
+      { key: "reach", label: "Campaign reach", better: "higher", on: true, format: (v, a) => a.num(v), hint: (s, a) => `Listens over ${a.weeks} weeks (${s.p.episodesPerWeek ?? "—"} episode${s.p.episodesPerWeek === 1 ? "" : "s"} a week)` },
+      { key: "cpm", label: "Cost per 1,000 listens", better: "lower", on: true, format: (v, a) => a.gbp(v, 2) },
+      { key: "growth", label: "Audience growth", better: "higher", on: true, format: (v, a) => a.pct(v, true), hint: () => "Listeners per episode, last 12 months" },
+      { key: "rating", label: "Listener rating", better: "higher", on: false, format: (v, a) => a.isNum(v) ? `${a.num(v, 1)} / 5` : "—", hint: (s, a) => `${a.num(s.p.ratingCount || 0)} ratings` },
+    ],
+    // Metrics that decide the recommendation, one point each. Staying within budget comes first.
+    winnerMetrics: ["cpm", "fit", "reach", "growth"],
+  };
+
+  // ============================ HELPERS ============================
+  const H = {
+    isBlank: v => v === null || v === undefined || (typeof v === "string" && v.trim() === ""),
+    isNum: v => typeof v === "number" && Number.isFinite(v),
+    num: (v, dp = 0) => H.isNum(v) ? v.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp }) : "—",
+    last: (arr, key) => { for (let i = arr.length - 1; i >= 0; i--) if (H.isNum(arr[i][key])) return arr[i]; return null; },
+    first: (arr, key) => arr.find(x => H.isNum(x[key])) || null,
+  };
+
+  // ============================ APP ============================
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("app", () => ({
+      config: CONFIG,
+      rows: [],
+      parseError: "",
+      ids: [null, null],
+      weeks: CONFIG.defaultWeeks,
+      budget: CONFIG.defaultBudget,
+      metricKeys: CONFIG.metrics.filter(m => m.on).map(m => m.key),
+
+      init() {
+        const csv = document.getElementById("data").textContent.trim();
+        if (csv) {
+          const out = Papa.parse(csv, { header: true, dynamicTyping: true, skipEmptyLines: true });
+          if (out.errors.length) console.warn("CSV parse warnings", out.errors);
+          this.rows = out.data;
+          if (!this.rows.length) this.parseError = "The CSV has a header row but no data rows.";
+        }
+        const known = this.podcasts.map(p => p.id);
+        const pair = CONFIG.defaultPair.filter(id => known.includes(id));
+        this.ids = pair.length === 2 ? pair : known.slice(0, 2);
+        this.$watch("ids", () => this.drawCharts());
+        this.$nextTick(() => this.drawCharts());
+      },
+
+      // One object per podcast, months sorted oldest first
+      get podcasts() {
+        const c = CONFIG.cols, map = new Map();
+        for (const r of this.rows) {
+          const id = H.isBlank(r[c.id]) ? r[c.name] : r[c.id];
+          if (H.isBlank(id)) continue;
+          if (!map.has(id)) map.set(id, {
+            id: String(id), name: H.isBlank(r[c.name]) ? String(id) : String(r[c.name]), publisher: r[c.publisher],
+            categories: H.isBlank(r[c.categories]) ? [] : String(r[c.categories]).split(CONFIG.categorySeparator).map(x => x.trim()).filter(Boolean),
+            description: r[c.description], rating: r[c.rating], ratingCount: r[c.ratingCount], episodesPerWeek: r[c.episodesPerWeek], months: [],
+          });
+          map.get(id).months.push({ month: String(r[c.month] ?? ""), listeners: r[c.listeners], cost: r[c.costPerWeek] });
+        }
+        const list = [...map.values()];
+        list.forEach(p => p.months.sort((a, b) => a.month.localeCompare(b.month)));
+        return list;
+      },
+
+      // Every figure for one podcast, worked out from its rows and the campaign query
+      stats(p) {
+        const lastL = H.last(p.months, "listeners"), firstL = H.first(p.months, "listeners"), lastC = H.last(p.months, "cost");
+        const costPerWeek = lastC ? lastC.cost : null;
+        const listeners = lastL ? lastL.listeners : null;
+        const epw = H.isNum(p.episodesPerWeek) ? p.episodesPerWeek : null;
+        const campaignCost = H.isNum(costPerWeek) ? costPerWeek * this.weeks : null;
+        const reach = H.isNum(listeners) && epw !== null ? listeners * epw * this.weeks : null;
+        const matched = p.categories.filter(x => CONFIG.brandThemes.includes(x));
+        return {
+          p, costPerWeek, campaignCost, listeners, reach, matched,
+          latestMonth: lastL ? lastL.month : null,
+          cpm: H.isNum(campaignCost) && reach ? campaignCost / reach * 1000 : null,
+          fit: p.categories.length ? matched.length / p.categories.length : null,
+          growth: lastL && firstL && firstL.listeners ? lastL.listeners / firstL.listeners - 1 : null,
+          rating: p.rating,
+          withinBudget: !H.isNum(this.budget) || !H.isNum(campaignCost) || campaignCost <= this.budget,
+        };
+      },
+
+      get compared() {
+        return this.ids.map(id => this.podcasts.find(p => p.id === id)).filter(Boolean).map(p => this.stats(p));
+      },
+
+      get shownMetrics() { return CONFIG.metrics.filter(m => this.metricKeys.includes(m.key)); },
+
+      // 0 or 1 if podcast i wins this metric, otherwise false (tie or a missing value)
+      winnerOf(m) {
+        const [a, b] = this.compared;
+        if (!a || !b || !m.better) return null;
+        const x = a[m.key], y = b[m.key];
+        if (!H.isNum(x) || !H.isNum(y) || x === y) return null;
+        return (m.better === "lower" ? x < y : x > y) ? 0 : 1;
+      },
+      better(m, i) { return this.winnerOf(m) === i; },
+
+      get winnerIndex() {
+        const [a, b] = this.compared;
+        if (!a || !b) return null;
+        if (a.withinBudget !== b.withinBudget) return a.withinBudget ? 0 : 1;
+        if (!a.withinBudget && !b.withinBudget) return null;
+        const pts = [0, 0];
+        CONFIG.winnerMetrics.forEach(k => { const w = this.winnerOf(CONFIG.metrics.find(m => m.key === k)); if (w !== null) pts[w]++; });
+        if (pts[0] !== pts[1]) return pts[0] > pts[1] ? 0 : 1;
+        const cpm = this.winnerOf(CONFIG.metrics.find(m => m.key === "cpm"));
+        return cpm;
+      },
+      get winner() { return this.winnerIndex === null ? null : this.compared[this.winnerIndex]; },
+      get loser() { return this.winnerIndex === null ? null : this.compared[1 - this.winnerIndex]; },
+
+      get summary() {
+        const w = this.winner, [a, b] = this.compared;
+        if (!a || !b) return "";
+        if (!w && !a.withinBudget && !b.withinBudget) return `Both podcasts cost more than your ${this.gbp(this.budget)} budget for ${this.weeks} weeks. Try a shorter campaign or a bigger budget.`;
+        if (!w) return "These two are evenly matched on the figures we have.";
+        return `About ${this.num(w.reach)} listens for ${this.gbp(w.campaignCost)} over ${this.weeks} weeks${H.isNum(this.budget) ? `, ${this.gbp(this.budget - w.campaignCost)} under budget` : ""}.`;
+      },
+
+      get reasons() {
+        const w = this.winner, l = this.loser;
+        if (!w || !l) return [];
+        const out = [];
+        if (!l.withinBudget) out.push({ good: true, text: `${l.p.name} would cost ${this.gbp(l.campaignCost)}, ${this.gbp(l.campaignCost - this.budget)} over budget.` });
+        CONFIG.winnerMetrics.forEach(k => {
+          const m = CONFIG.metrics.find(x => x.key === k), win = this.winnerOf(m);
+          if (win === null) return;
+          const good = win === this.winnerIndex;
+          out.push({ good, text: `${good ? "Better" : "Weaker"} ${m.label.toLowerCase()}: ${m.format(w[k], this)} vs ${m.format(l[k], this)}` });
+        });
+        return out;
+      },
+
+      toggleMetric(k) { this.metricKeys = this.metricKeys.includes(k) ? this.metricKeys.filter(x => x !== k) : CONFIG.metrics.map(m => m.key).filter(x => x === k || this.metricKeys.includes(x)); },
+      pick(i, id) { const next = [...this.ids]; next[i] = id; this.ids = next; },
+      book(s) {
+        if (!s) return;
+        document.getElementById("toaster").toast({ category: "success", title: "Campaign booking started", description: `${s.p.name}, ${this.weeks} weeks, ${this.gbp(s.campaignCost)} (prototype only).` });
+      },
+
+      // ----- formatting -----
+      isNum: H.isNum,
+      num: H.num,
+      gbp(v, dp = 0) { return H.isNum(v) ? (v < 0 ? "−£" : "£") + H.num(Math.abs(v), dp) : "—"; },
+      pct(v, signed = false) { return H.isNum(v) ? `${signed && v > 0 ? "+" : ""}${H.num(v * 100)}%` : "—"; },
+      initials(name) {
+        const words = String(name).replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(w => w && !["on", "the", "and", "of", "a"].includes(w.toLowerCase()));
+        if (/^\d+$/.test(words[0] || "")) return words[0].slice(0, 3);
+        return words.slice(0, 2).map(w => w[0]).join("").toUpperCase();
+      },
+      listText(list) { return list.length < 2 ? (list[0] || "") : `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`; },
+      frequency(p) { const e = p.episodesPerWeek; return !H.isNum(e) ? "A" : e === 1 ? "A weekly" : e === 2 ? "A twice-weekly" : `A ${e}-times-a-week`; },
+      ratingText(p) { return H.isNum(p.rating) ? `${H.num(p.ratingCount || 0)} ${p.ratingCount === 1 ? "person" : "people"} rated this podcast` : "No ratings yet"; },
+      star(rating, n) { if (!H.isNum(rating)) return "empty"; const r = Math.round(rating * 2) / 2; return r >= n ? "full" : r >= n - 0.5 ? "half" : "empty"; },
+      monthName(m, long = false) { if (!m) return "—"; const d = new Date(`${m}-01T00:00:00`); return isNaN(d) ? m : d.toLocaleString("en-GB", long ? { month: "long", year: "numeric" } : { month: "short" }); },
+
+      drawCharts() {
+        const [a, b] = this.compared;
+        if (!a || !b || !window.basecoat?.chart || !document.getElementById("cost-chart")) return;
+        const months = [...new Set([...a.p.months, ...b.p.months].map(x => x.month))].sort().slice(-12);
+        const val = (s, m, k) => { const r = s.p.months.find(x => x.month === m); return r && H.isNum(r[k]) ? r[k] : null; };
+        const series = { a: { label: a.p.name, color: "var(--primary)" }, b: { label: b.p.name, color: "var(--chart-2)", dataset: { borderDash: [6, 4] } } };
+        const opts = (fmt) => ({ spanGaps: true, elements: { point: { radius: 2 } }, scales: { y: { ticks: { display: true, callback: fmt, maxTicksLimit: 4 } } } });
+        const draw = (id, key, fmt) => window.basecoat.chart(`#${id}`, {
+          type: "line", labelKey: "label", legend: true, series,
+          data: months.map(m => ({ label: this.monthName(m), a: val(a, m, key), b: val(b, m, key) })),
+          options: opts(fmt),
+        });
+        draw("cost-chart", "cost", v => this.gbp(v));
+        draw("audience-chart", "listeners", v => H.num(v / 1000) + "k");
+      },
+    }));
+  });
+</script>
+</body>
+</html>
