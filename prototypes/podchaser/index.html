@@ -323,15 +323,37 @@
             <div role="group" aria-labelledby="themes-label" class="order-last flex w-full flex-col gap-2 border-t pt-4">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <span id="themes-label" class="text-sm font-medium">Brand themes</span>
-                <span class="text-xs text-muted-foreground" x-text="`${themes.length} selected. Podcasts in these categories score higher on category match.`"></span>
+                <span class="text-xs text-muted-foreground">Podcasts in these categories score higher on category match.</span>
               </div>
-              <div class="flex flex-wrap gap-2">
-                <template x-for="t in allCategories" :key="t">
-                  <button type="button" class="btn rounded-full" data-size="sm" :data-variant="themes.includes(t) ? null : 'outline'" :aria-pressed="themes.includes(t) ? 'true' : 'false'" @click="toggleTheme(t)">
-                    <svg x-show="themes.includes(t)" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    <span x-text="t"></span>
+              <div class="flex flex-wrap items-center gap-2">
+                <div id="themes-menu" class="dropdown-menu">
+                  <button type="button" id="themes-trigger" aria-haspopup="menu" aria-controls="themes-list" aria-expanded="false" class="btn" data-variant="outline">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    <span x-text="`Select themes (${themes.length})`"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                   </button>
+                  <div id="themes-popover" data-popover aria-hidden="true" class="w-64">
+                    <div role="menu" id="themes-list" aria-labelledby="themes-trigger">
+                      <template x-for="t in allCategories" :key="t">
+                        <div role="menuitemcheckbox" :aria-checked="themes.includes(t) ? 'true' : 'false'" @click.stop="toggleTheme(t)">
+                          <svg data-indicator xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                          <span x-text="t"></span>
+                        </div>
+                      </template>
+                      <hr role="separator">
+                      <div role="menuitem" @click="themes = []">Clear all</div>
+                    </div>
+                  </div>
+                </div>
+                <template x-for="t in themes" :key="t">
+                  <span class="badge gap-1 py-1 ps-3 pe-1 text-sm" data-variant="secondary">
+                    <span x-text="t"></span>
+                    <button type="button" class="rounded-full p-0.5 hover:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none" :aria-label="`Remove ${t}`" @click="toggleTheme(t)">
+                      <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                  </span>
                 </template>
+                <span class="text-sm text-muted-foreground" x-show="!themes.length">No themes selected, so every podcast scores 0% on category match.</span>
               </div>
             </div>
             <div class="ms-auto flex gap-2">
