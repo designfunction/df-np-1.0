@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Test run · NP</title>
+
+  <!-- Dark mode: apply the saved choice before anything paints (Basecoat theme-switcher pattern) -->
+  <script>
+    (() => {
+      try {
+        const stored = localStorage.getItem("themeMode");
+        if (stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- LIBS:START (pinned versions; see docs/publishing.md to switch to /vendor) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5/dist/index.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/all.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/js/chart.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.7.1/papaparse.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" defer></script>
+  <!-- LIBS:END -->
+
+  <!-- Basecoat + Tailwind glue. Do not edit: maps class-based dark mode and keeps Basecoat borders after Tailwind's reset. -->
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+    @layer base {
+      *, ::before, ::after { border-color: var(--border); }
+    }
+  </style>
+  <style>[x-cloak] { display: none !important; }</style>
+
+  <!-- THEME:START (generated from theme/tweakcn.css by /apply-theme; do not edit by hand) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap">
+  <style type="text/tailwindcss">
+    :root {
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.1450 0 0);
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.1450 0 0);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.1450 0 0);
+      --primary: oklch(0.4985 0.2702 279.4828);
+      --primary-foreground: oklch(0.9850 0 0);
+      --secondary: oklch(0.9700 0 0);
+      --secondary-foreground: oklch(0.2046 0 0);
+      --muted: oklch(0.9700 0 0);
+      --muted-foreground: oklch(0.5560 0 0);
+      --accent: oklch(0.9700 0 0);
+      --accent-foreground: oklch(0.2046 0 0);
+      --destructive: oklch(0.5770 0.2450 27.3250);
+      --destructive-foreground: oklch(1 0 0);
+      --border: oklch(0.9220 0 0);
+      --input: oklch(0.9220 0 0);
+      --ring: oklch(0.7080 0 0);
+      --chart-1: oklch(0.8100 0.1000 252);
+      --chart-2: oklch(0.6200 0.1900 260);
+      --chart-3: oklch(0.5500 0.2200 263);
+      --chart-4: oklch(0.4900 0.2200 264);
+      --chart-5: oklch(0.4200 0.1800 266);
+      --radius: 0.625rem;
+      --sidebar: oklch(0.9850 0 0);
+      --sidebar-foreground: oklch(0.1450 0 0);
+      --sidebar-primary: oklch(0.2050 0 0);
+      --sidebar-primary-foreground: oklch(0.9850 0 0);
+      --sidebar-accent: oklch(0.9700 0 0);
+      --sidebar-accent-foreground: oklch(0.2050 0 0);
+      --sidebar-border: oklch(0.9220 0 0);
+      --sidebar-ring: oklch(0.7080 0 0);
+      --font-sans: Montserrat, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Playfair Display, ui-serif, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --shadow-color: oklch(0 0 0);
+      --shadow-opacity: 0.1;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-offset-x: 0;
+      --shadow-offset-y: 1px;
+      --letter-spacing: 0em;
+      --spacing: 0.25rem;
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+      --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+      --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+      --tracking-normal: 0em;
+    }
+
+    .dark {
+      --background: oklch(0.1450 0 0);
+      --foreground: oklch(0.9850 0 0);
+      --card: oklch(0.2050 0 0);
+      --card-foreground: oklch(0.9850 0 0);
+      --popover: oklch(0.2690 0 0);
+      --popover-foreground: oklch(0.9850 0 0);
+      --primary: oklch(0.9220 0 0);
+      --primary-foreground: oklch(0.2050 0 0);
+      --secondary: oklch(0.2690 0 0);
+      --secondary-foreground: oklch(0.9850 0 0);
+      --muted: oklch(0.2690 0 0);
+      --muted-foreground: oklch(0.7080 0 0);
+      --accent: oklch(0.3710 0 0);
+      --accent-foreground: oklch(0.9850 0 0);
+      --destructive: oklch(0.7040 0.1910 22.2160);
+      --destructive-foreground: oklch(0.9850 0 0);
+      --border: oklch(0.2750 0 0);
+      --input: oklch(0.3250 0 0);
+      --ring: oklch(0.5560 0 0);
+      --chart-1: oklch(0.8100 0.1000 252);
+      --chart-2: oklch(0.6200 0.1900 260);
+      --chart-3: oklch(0.5500 0.2200 263);
+      --chart-4: oklch(0.4900 0.2200 264);
+      --chart-5: oklch(0.4200 0.1800 266);
+      --radius: 0.625rem;
+      --sidebar: oklch(0.2050 0 0);
+      --sidebar-foreground: oklch(0.9850 0 0);
+      --sidebar-primary: oklch(0.4880 0.2430 264.3760);
+      --sidebar-primary-foreground: oklch(0.9850 0 0);
+      --sidebar-accent: oklch(0.2690 0 0);
+      --sidebar-accent-foreground: oklch(0.9850 0 0);
+      --sidebar-border: oklch(0.2750 0 0);
+      --sidebar-ring: oklch(0.4390 0 0);
+      --font-sans: Montserrat, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Playfair Display, ui-serif, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --shadow-color: oklch(0 0 0);
+      --shadow-opacity: 0.1;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-offset-x: 0;
+      --shadow-offset-y: 1px;
+      --letter-spacing: 0em;
+      --spacing: 0.25rem;
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+      --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+      --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+      --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    }
+
+    @theme inline {
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-card: var(--card);
+      --color-card-foreground: var(--card-foreground);
+      --color-popover: var(--popover);
+      --color-popover-foreground: var(--popover-foreground);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-secondary: var(--secondary);
+      --color-secondary-foreground: var(--secondary-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-destructive: var(--destructive);
+      --color-destructive-foreground: var(--destructive-foreground);
+      --color-border: var(--border);
+      --color-input: var(--input);
+      --color-ring: var(--ring);
+      --color-chart-1: var(--chart-1);
+      --color-chart-2: var(--chart-2);
+      --color-chart-3: var(--chart-3);
+      --color-chart-4: var(--chart-4);
+      --color-chart-5: var(--chart-5);
+      --color-sidebar: var(--sidebar);
+      --color-sidebar-foreground: var(--sidebar-foreground);
+      --color-sidebar-primary: var(--sidebar-primary);
+      --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+      --color-sidebar-accent: var(--sidebar-accent);
+      --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+      --color-sidebar-border: var(--sidebar-border);
+      --color-sidebar-ring: var(--sidebar-ring);
+
+      --font-sans: var(--font-sans);
+      --font-mono: var(--font-mono);
+      --font-serif: var(--font-serif);
+
+      --radius-sm: calc(var(--radius) - 4px);
+      --radius-md: calc(var(--radius) - 2px);
+      --radius-lg: var(--radius);
+      --radius-xl: calc(var(--radius) + 4px);
+
+      --shadow-2xs: var(--shadow-2xs);
+      --shadow-xs: var(--shadow-xs);
+      --shadow-sm: var(--shadow-sm);
+      --shadow: var(--shadow);
+      --shadow-md: var(--shadow-md);
+      --shadow-lg: var(--shadow-lg);
+      --shadow-xl: var(--shadow-xl);
+      --shadow-2xl: var(--shadow-2xl);
+
+      --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+      --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+      --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+      --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+      --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+    }
+
+    body {
+      letter-spacing: var(--tracking-normal);
+    }
+  </style>
+  <!-- THEME:END -->
+</head>
+<body class="bg-background text-foreground">
+
+<!-- ============================ APP LAYOUT ============================
+     Sidebar + header + main. For a single-feature prototype, delete the
+     <aside> and keep <main>. -->
+<aside id="sidebar" class="sidebar" data-side="left" aria-hidden="false">
+  <nav aria-label="Main navigation">
+    <header>
+      <a href="#" class="flex items-center gap-2 px-2 py-1.5 font-semibold">
+        <span class="flex size-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground" aria-hidden="true">NP</span>
+        <span>NP</span>
+      </a>
+    </header>
+    <section class="scrollbar scrollbar-thin">
+      <div role="group" aria-labelledby="nav-group-main">
+        <h3 id="nav-group-main">Workspace</h3>
+        <ul>
+          <li>
+            <a href="#" aria-current="page">
+              <svg class="lucide lucide-layout-dashboard" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Portfolio</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-inbox" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></svg>
+              <span>Assets</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+              <span>Reports</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <svg class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <footer>
+      <a href="../../index.html" class="btn w-full justify-start" data-variant="ghost" data-size="sm">← All prototypes</a>
+    </footer>
+  </nav>
+</aside>
+
+<main class="min-h-screen" x-data="app" x-cloak>
+  <header class="sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background px-4">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-controls="sidebar" aria-label="Toggle sidebar" onclick="document.getElementById('sidebar')?.toggle()">
+      <svg class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+    </button>
+    <h1 class="text-base font-semibold" x-text="config.title"></h1>
+    <div class="ms-auto flex items-center gap-2">
+            <button type="button" onclick="window.basecoat.theme.toggle()" class="btn" data-variant="outline" data-size="icon-sm">
+        <span class="sr-only dark:hidden">Switch to dark mode</span>
+        <span class="sr-only hidden dark:inline">Switch to light mode</span>
+        <span class="hidden dark:block"><svg aria-hidden="true" class="lucide lucide-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+        <span class="block dark:hidden"><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mx-auto flex max-w-7xl flex-col gap-6 p-4 md:p-6">
+
+    <!-- ===== Empty data state ===== -->
+    <template x-if="rows.length === 0">
+      <section class="empty rounded-lg border border-dashed">
+        <header>
+          <h3>No data yet</h3>
+          <p x-text="parseError || 'Paste a CSV into the data block at the bottom of this file to fill this page.'"></p>
+        </header>
+      </section>
+    </template>
+
+    <template x-if="rows.length > 0">
+      <div class="flex flex-col gap-6">
+
+        <!-- ===== Section heading and reporting period ===== -->
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="grid gap-1">
+            <h2 class="text-2xl font-semibold">Avoided emissions</h2>
+            <p class="text-sm text-muted-foreground">Actual figures compared with the estimates made for the same reporting period.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="label text-muted-foreground" for="period">Reporting period</label>
+            <select id="period" class="select w-40" x-model="period">
+              <template x-for="p in periods" :key="p"><option :value="p" x-text="p" :selected="p === period"></option></template>
+            </select>
+          </div>
+        </div>
+
+        <!-- ===== Legend: how actual and estimated are shown everywhere ===== -->
+        <div class="flex flex-wrap items-center gap-4 text-sm text-muted-foreground" aria-label="Legend">
+          <span class="flex items-center gap-2"><span class="badge">Actual</span> reported by the company, or our model where marked Modelled</span>
+          <span class="flex items-center gap-2"><span class="badge border-dashed" data-variant="outline">Estimated</span> our forecast at the start of the period</span>
+        </div>
+
+        <!-- ===== KPI cards ===== -->
+        <section aria-label="Key figures" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="card">
+            <header>
+              <p class="flex items-center gap-2">Actual avoided emissions <span class="badge">Actual</span></p>
+              <h3 class="text-3xl font-semibold tabular-nums"><span x-text="num(totals.actual)"></span> <span class="text-base font-normal text-muted-foreground">tCO2e</span></h3>
+            </header>
+            <footer><p class="text-sm font-medium" :class="totals.change < 0 && 'text-destructive'" x-text="pct(totals.change) + ' vs estimated'"></p></footer>
+          </div>
+          <div class="card border-dashed">
+            <header>
+              <p class="flex items-center gap-2">Estimated avoided emissions <span class="badge border-dashed" data-variant="outline">Estimated</span></p>
+              <h3 class="text-3xl font-semibold tabular-nums text-muted-foreground"><span x-text="num(totals.estimated)"></span> <span class="text-base font-normal">tCO2e</span></h3>
+            </header>
+            <footer><p class="text-sm text-muted-foreground" x-text="`Compared on ${totals.compared} of ${periodRows.length} assets`"></p></footer>
+          </div>
+          <div class="card">
+            <header>
+              <p>Like-for-like change</p>
+              <h3 class="text-3xl font-semibold tabular-nums" x-text="pct(totals.likeForLike)"></h3>
+            </header>
+            <footer><p class="text-sm text-muted-foreground">Excludes calculation method changes</p></footer>
+          </div>
+          <div class="card">
+            <header>
+              <p>Actual figures reported by companies</p>
+              <h3 class="text-3xl font-semibold tabular-nums" x-text="totals.reportedShare === null ? '—' : num(totals.reportedShare * 100) + '%'"></h3>
+            </header>
+            <footer><p class="text-sm text-muted-foreground" x-text="`${totals.modelled} modelled, ${totals.awaiting} awaiting data`"></p></footer>
+          </div>
+        </section>
+
+        <!-- ===== Difficult state: part of the change is a method change, not real performance ===== -->
+        <div class="alert" data-variant="destructive" x-show="totals.methodShare > 0">
+          <svg class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <h2 x-text="`${num(totals.methodShare * 100)}% of the difference comes from a calculation method change`"></h2>
+          <section>
+            <p x-text="`${totals.methodAssets} assets were recalculated with updated grid emission factors. These figures are not like-for-like with the estimate. Like-for-like, the change is ${pct(totals.likeForLike)}.`"></p>
+            <button type="button" class="btn mt-2" data-variant="outline" data-size="sm" @click="showCause('Method change')">Show the recalculated assets</button>
+          </section>
+        </div>
+
+        <!-- ===== Split by cause ===== -->
+        <div class="grid gap-4 lg:grid-cols-3">
+          <section class="card lg:col-span-2">
+            <header class="flex flex-wrap items-start justify-between gap-2">
+              <div class="grid gap-1">
+                <h2 class="font-semibold">What caused the difference</h2>
+                <p x-text="`Actual minus estimated, tCO2e, ${period}. Select a bar to filter the assets.`"></p>
+                <p class="text-xs text-muted-foreground" x-show="groupBy === config.causeKey">Grey bar: calculation method change, not like-for-like.</p>
+              </div>
+              <div class="flex gap-1" role="group" aria-label="Split the difference by">
+                <button type="button" class="btn" data-size="sm" :data-variant="groupBy === config.causeKey ? 'secondary' : 'ghost'" :aria-pressed="groupBy === config.causeKey" @click="groupBy = config.causeKey">By cause</button>
+                <button type="button" class="btn" data-size="sm" :data-variant="groupBy === config.activityKey ? 'secondary' : 'ghost'" :aria-pressed="groupBy === config.activityKey" @click="groupBy = config.activityKey">By business activity</button>
+              </div>
+            </header>
+            <section>
+              <canvas id="cause-chart" class="h-72 aspect-auto" role="img" :aria-label="'Difference between actual and estimated avoided emissions ' + (groupBy === config.causeKey ? 'by cause' : 'by business activity')"></canvas>
+            </section>
+          </section>
+
+          <section class="card">
+            <header>
+              <h2>Biggest contributors</h2>
+              <p>Assets that moved the total most</p>
+            </header>
+            <section>
+              <ol class="grid gap-3">
+                <template x-for="r in topMovers" :key="r[config.idKey]">
+                  <li>
+                    <button type="button" class="btn h-auto w-full justify-between gap-3 py-2 text-left" data-variant="ghost" @click="openRow(r)">
+                      <span class="grid min-w-0 gap-1">
+                        <span class="truncate font-medium" x-text="r[config.titleKey]"></span>
+                        <span class="flex flex-wrap items-center gap-1 text-xs font-normal text-muted-foreground">
+                          <span x-text="r[config.activityKey]"></span>
+                          <span class="badge" :data-variant="causeVariant(r[config.causeKey])" x-text="r[config.causeKey]"></span>
+                        </span>
+                      </span>
+                      <span class="shrink-0 tabular-nums" :class="diff(r) < 0 && 'text-destructive'" x-text="signed(diff(r))"></span>
+                    </button>
+                  </li>
+                </template>
+              </ol>
+            </section>
+          </section>
+        </div>
+
+        <!-- ===== Asset table ===== -->
+        <section class="card">
+          <header>
+            <h2>Assets</h2>
+            <p>Showing <span x-text="filtered.length"></span> of <span x-text="periodRows.length"></span> assets in <span x-text="period"></span></p>
+          </header>
+          <div class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-end gap-3">
+              <div class="grid gap-2">
+                <label class="label" for="table-search">Search</label>
+                <input id="table-search" class="input w-56" type="search" placeholder="Asset, country or note" x-model.debounce.150ms="query">
+              </div>
+              <div class="grid gap-2">
+                <label class="label" for="f-cause">Cause</label>
+                <select id="f-cause" class="select w-44" x-model="filters.cause">
+                  <option value="">All causes</option>
+                  <template x-for="v in uniqueValues(config.causeKey)" :key="v"><option :value="v" x-text="v" :selected="v === filters.cause"></option></template>
+                </select>
+              </div>
+              <div class="grid gap-2">
+                <label class="label" for="f-activity">Business activity</label>
+                <select id="f-activity" class="select w-48" x-model="filters.activity">
+                  <option value="">All activities</option>
+                  <template x-for="v in uniqueValues(config.activityKey)" :key="v"><option :value="v" x-text="v" :selected="v === filters.activity"></option></template>
+                </select>
+              </div>
+              <div class="grid gap-2">
+                <label class="label" for="f-source">Actual source</label>
+                <select id="f-source" class="select w-36" x-model="filters.source">
+                  <option value="">All sources</option>
+                  <template x-for="v in uniqueValues(config.sourceKey)" :key="v"><option :value="v" x-text="v"></option></template>
+                </select>
+              </div>
+              <button type="button" class="btn" data-variant="ghost" x-show="isFiltered" @click="clearFilters()">Clear</button>
+              <button type="button" class="btn ms-auto" data-variant="outline" @click="exportView()">Export CSV</button>
+            </div>
+
+            <div class="table-container" x-show="filtered.length > 0">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <template x-for="col in tableColumns" :key="col.key">
+                      <th :class="col.numeric && 'text-right'" :aria-sort="sortKey === col.key ? (sortDir === 1 ? 'ascending' : 'descending') : 'none'">
+                        <button type="button" class="btn -mx-3" data-variant="ghost" data-size="sm" @click="sortBy(col.key)">
+                          <span x-text="col.label"></span>
+                          <svg class="lucide lucide-arrow-up-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+                        </button>
+                      </th>
+                    </template>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template x-for="r in visible" :key="r[config.idKey]">
+                    <tr class="cursor-pointer" tabindex="0" @click="openRow(r)" @keydown.enter="openRow(r)">
+                      <td class="max-w-xs"><span class="block truncate font-medium" x-text="r[config.titleKey]"></span><span class="block text-xs text-muted-foreground" x-text="fmt(r[config.countryKey])"></span></td>
+                      <td x-text="fmt(r[config.activityKey])"></td>
+                      <td class="text-right tabular-nums"><span class="block" x-text="money(r[config.valuationKey])"></span><span class="block text-xs text-muted-foreground" x-text="pct(r._valuationChange) + ' YoY'"></span></td>
+                      <td class="text-right tabular-nums text-muted-foreground" x-text="num(r[config.estimatedKey])"></td>
+                      <td class="text-right tabular-nums">
+                        <span class="block font-medium" x-text="num(r[config.actualKey])"></span>
+                        <span class="badge mt-1" :data-variant="r[config.sourceKey] === 'Modelled' ? 'secondary' : 'outline'" x-show="!isBlank(r[config.sourceKey])" x-text="r[config.sourceKey]"></span>
+                      </td>
+                      <td class="text-right tabular-nums" :class="r._diff < 0 && 'text-destructive'"><span class="block" x-text="signed(r._diff)"></span><span class="block text-xs text-muted-foreground" x-text="pct(r._diffPct)"></span></td>
+                      <td><span class="badge" :data-variant="causeVariant(r[config.causeKey])" x-text="r[config.causeKey]"></span></td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+            <button type="button" class="btn self-center" data-variant="outline" x-show="filtered.length > visible.length" @click="limit += 20" x-text="`Show 20 more (${filtered.length - visible.length} left)`"></button>
+
+            <section class="empty" x-show="filtered.length === 0">
+              <header>
+                <h3>No matching assets</h3>
+                <p>Try a different search or clear the filters.</p>
+              </header>
+              <footer><button type="button" class="btn" data-variant="outline" @click="clearFilters()">Clear filters</button></footer>
+            </section>
+          </div>
+        </section>
+      </div>
+    </template>
+  </div>
+
+  <!-- ===== Asset detail sheet ===== -->
+  <dialog id="row-sheet" class="sheet" data-side="right" aria-labelledby="row-sheet-title" onclick="if (event.target === this) this.close()">
+    <div>
+      <header>
+        <h2 id="row-sheet-title" x-text="selected ? selected[config.titleKey] : ''"></h2>
+        <p x-text="selected ? [selected[config.activityKey], fmt(selected[config.countryKey]), selected[config.periodKey]].join(' · ') : ''"></p>
+      </header>
+      <section class="grid gap-4 px-4" x-show="selected">
+        <template x-if="selected">
+          <div class="grid gap-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-lg border border-dashed p-3">
+                <p class="flex items-center gap-2 text-sm text-muted-foreground">Estimated <span class="badge border-dashed" data-variant="outline">Estimated</span></p>
+                <p class="text-xl font-semibold tabular-nums text-muted-foreground" x-text="num(selected[config.estimatedKey])"></p>
+                <p class="text-xs text-muted-foreground">tCO2e</p>
+              </div>
+              <div class="rounded-lg border p-3">
+                <p class="flex items-center gap-2 text-sm text-muted-foreground">Actual <span class="badge">Actual</span></p>
+                <p class="text-xl font-semibold tabular-nums" x-text="num(selected[config.actualKey])"></p>
+                <p class="text-xs text-muted-foreground" x-text="isBlank(selected[config.sourceKey]) ? 'Not reported yet' : 'tCO2e · ' + selected[config.sourceKey]"></p>
+              </div>
+            </div>
+
+            <div class="alert" data-variant="destructive" x-show="selected[config.causeKey] === 'Method change'">
+              <h3>Not like-for-like</h3>
+              <section><p>This figure uses a revised calculation method, so the difference from the estimate isn't a change in real-world performance.</p></section>
+            </div>
+            <div class="alert" x-show="selected[config.causeKey] === 'Awaiting data'">
+              <h3>No actual figure yet</h3>
+              <section><p>This asset is left out of the comparison until the company reports.</p></section>
+            </div>
+            <div class="alert" x-show="selected[config.sourceKey] === 'Modelled'">
+              <h3>Modelled actual</h3>
+              <section><p>The company hasn't disclosed this figure. We modelled it from company activity data.</p></section>
+            </div>
+
+            <dl class="grid gap-4">
+              <div class="grid gap-1"><dt class="text-sm text-muted-foreground">Difference</dt><dd class="text-sm tabular-nums" x-text="signed(selected._diff) + ' tCO2e (' + pct(selected._diffPct) + ')'"></dd></div>
+              <div class="grid gap-1"><dt class="text-sm text-muted-foreground">Cause</dt><dd><span class="badge" :data-variant="causeVariant(selected[config.causeKey])" x-text="selected[config.causeKey]"></span></dd></div>
+              <div class="grid gap-1"><dt class="text-sm text-muted-foreground">Explanation</dt><dd class="text-sm" x-text="fmt(selected[config.noteKey])"></dd></div>
+              <div class="grid gap-1"><dt class="text-sm text-muted-foreground">Valuation</dt><dd class="text-sm tabular-nums" x-text="money(selected[config.valuationKey]) + ' (' + pct(selected._valuationChange) + ' on ' + (selected._prev ? selected._prev[config.periodKey] : 'last period') + ')'"></dd></div>
+              <div class="grid gap-1"><dt class="text-sm text-muted-foreground">Previous period actual</dt><dd class="text-sm tabular-nums" x-text="selected._prev ? num(selected._prev[config.actualKey]) + ' tCO2e in ' + selected._prev[config.periodKey] : '—'"></dd></div>
+              <div class="grid gap-1"><dt class="text-sm text-muted-foreground">Asset ID</dt><dd class="text-sm" x-text="selected[config.idKey]"></dd></div>
+            </dl>
+          </div>
+        </template>
+      </section>
+      <footer>
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">Done</button>
+      </footer>
+      <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" aria-label="Close" onclick="this.closest('dialog').close()">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </dialog>
+</main>
+
+<ol id="toaster" class="toaster" role="list" aria-label="Notifications"></ol>
+
+<!-- ============================ DATA ============================
+     Paste the CSV verbatim between the tags (use /add-data). Never retype it. -->
+<script type="text/csv" id="data">
+period,asset_id,asset,business_activity,country,valuation_usd,estimated_tco2e,actual_tco2e,actual_source,variance_cause,note
+2023–2024,A-001,Halden Freight Rail plc,Rail transport,France,48300000,11540,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2023–2024,A-002,Brightwater Materials plc,Recycling,Sweden,78700000,1775,1801,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-003,Ardent Sun Energy Group,Solar power,France,104200000,13870,16237,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-004,Ardent Grid Batteries plc,Battery storage,Spain,49000000,1331,1295,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-005,Cobalt Bay Storage Group,Battery storage,Germany,12100000,8298,9549,Modelled,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-006,Calder Storage Inc,Battery storage,India,,7155,7003,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-007,Yarrow Hydro Inc,Hydropower,Norway,119000000,18784,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2023–2024,A-008,Alder Renewables SA,Wind power,Australia,16100000,29210,25411,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-009,Yarrow Renewables Ltd,Wind power,Germany,14000000,23221,23089,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-010,Linden Utilities Group,Water treatment,Chile,79200000,2725,2667,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-011,Alder Properties ASA,Green buildings,Canada,167300000,2992,2990,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-012,Harbour Storage SA,Battery storage,France,170000000,1839,1860,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-013,Pennine Utilities ASA,Water treatment,Brazil,112600000,1939,1888,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-014,Beacon Motors Ltd,Electric vehicles,India,152400000,22271,30555,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-015,Greystone Water Power AG,Hydropower,South Africa,48600000,10630,13667,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-016,Calder Insulation Ltd,Energy efficiency,Chile,75100000,6579,5874,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-017,Elm Point Freight Rail Holdings,Rail transport,Brazil,93200000,1760,2038,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-018,Ironbridge Wind Inc,Wind power,South Africa,167900000,40266,40849,Modelled,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-019,Ardent Mining Inc,Critical minerals mining,Brazil,112800000,7307,7717,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-020,Elm Point EV ASA,Electric vehicles,United Kingdom,13500000,19554,19972,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-021,Redfern Estates Ltd,Green buildings,South Africa,69600000,2066,2272,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-022,Linden Sun Energy AG,Solar power,Netherlands,43800000,30643,28933,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-023,Solway Heat Pumps Ltd,Energy efficiency,Norway,67099999,520,541,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-024,Solway Properties AG,Green buildings,India,47600000,4702,4123,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-025,Oakridge Materials ASA,Recycling,Japan,95600000,4372,5342,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-026,Halden Storage AG,Battery storage,Denmark,119900000,5824,5011,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-027,Dunmore Storage plc,Battery storage,South Africa,131800000,8951,7840,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-028,Kestrel Utilities Inc,Water treatment,United Kingdom,11800000,850,823,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-029,Tamar Water Power ASA,Hydropower,Denmark,173900000,19976,22363,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-030,Beacon Recycling Holdings,Recycling,Japan,62500000,6209,5672,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-031,Cobalt Bay Properties plc,Green buildings,Sweden,45900000,4792,4679,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-032,Linden Offshore Wind AG,Wind power,Spain,127600000,48961,48258,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-033,Beacon Rail Ltd,Rail transport,United Kingdom,148400000,12446,12156,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-034,Halden Water ASA,Water treatment,United Kingdom,115500000,2510,3021,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-035,Juniper Wind Group,Wind power,Denmark,13500000,46784,45467,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-036,Oakridge Minerals ASA,Critical minerals mining,South Africa,140300000,5519,5326,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-037,Brightwater Offshore Wind Holdings,Wind power,South Africa,176100000,39060,31656,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-038,Pennine Estates AG,Green buildings,Spain,42600000,1634,2249,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-039,Fairhaven Freight Rail Holdings,Rail transport,Norway,67200000,9791,11863,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-040,Northfield Recycling ASA,Recycling,Denmark,115400000,6884,6742,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-041,Lowther Recycling Inc,Recycling,France,81800000,1519,1542,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-042,Westmoor EV AG,Electric vehicles,Australia,131600000,24407,43250,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-043,Yarrow Grid Batteries SA,Battery storage,Sweden,31400000,2403,2351,Modelled,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-044,Ironbridge Grid Batteries SA,Battery storage,Sweden,74800000,1078,1093,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-045,Vale Materials plc,Recycling,United Kingdom,80300000,6393,7899,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-046,Vale EV SA,Electric vehicles,Australia,127600000,7605,7585,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-047,Harbour Properties ASA,Green buildings,France,62400000,4504,4805,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-048,Brightwater Storage Holdings,Battery storage,Sweden,105500000,1629,1211,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-049,Linden Freight Rail plc,Rail transport,South Africa,94900000,3573,3469,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-050,Redfern Resources Ltd,Critical minerals mining,Spain,123100000,7728,10732,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-051,Harbour Insulation SA,Energy efficiency,South Africa,140900000,1470,1485,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-052,Tamar Water Power Ltd,Hydropower,Japan,138000000,29892,36874,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-053,Solway Estates AG,Green buildings,Norway,89300000,3490,3519,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-054,Northfield Hydro Holdings,Hydropower,Denmark,154500000,28004,34017,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-055,Ironbridge Utilities ASA,Water treatment,Denmark,119800000,2865,3080,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-056,Yarrow Recycling plc,Recycling,United Kingdom,161400000,4812,4922,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-057,Brightwater Resources AG,Critical minerals mining,India,149700000,5319,4394,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-058,Ironbridge Storage plc,Battery storage,United States,86900000,7694,7277,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-059,Pennine Storage ASA,Battery storage,United States,10000000,6016,6356,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-060,Tamar Recycling plc,Recycling,Australia,77700000,1808,1791,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-061,Dunmore Properties AG,Green buildings,Denmark,149900000,1677,2174,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-062,Westmoor Recycling Holdings,Recycling,Norway,107600000,2375,2968,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-063,Northfield Water AG,Water treatment,Denmark,148800000,330,236,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-064,Beacon Estates plc,Green buildings,Chile,115900000,486,349,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-065,Westmoor Resources Holdings,Critical minerals mining,Spain,29300000,10527,11257,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-066,Calder Recycling SA,Recycling,United States,11900000,4146,3237,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-067,Greystone Solar Holdings,Solar power,United Kingdom,101000000,31486,36750,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-068,Upland Offshore Wind SA,Wind power,United States,27600000,43999,44982,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-069,Westmoor Properties SA,Green buildings,United States,102600000,1678,2207,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-070,Kingsway Recycling Holdings,Recycling,Denmark,132699999,2453,2361,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-071,Brightwater Heat Pumps Holdings,Energy efficiency,Chile,25400000,7748,7779,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-072,Dunmore Wind Group,Wind power,France,175400000,6789,6711,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-073,Dunmore Grid Batteries Ltd,Battery storage,Denmark,124800000,3889,3730,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-074,Dunmore Minerals AG,Critical minerals mining,United States,29600000,3818,3830,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-075,Upland Hydro Ltd,Hydropower,Japan,131400000,24055,23347,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-076,Kestrel Estates AG,Green buildings,India,98800000,2841,1803,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-077,Solway Materials Group,Recycling,Sweden,21100000,1804,1803,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-078,Quarry Lane Rail ASA,Rail transport,United Kingdom,142800000,9858,9511,Modelled,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-079,Yarrow Freight Rail Holdings,Rail transport,United Kingdom,141400000,4662,5483,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-080,Quarry Lane Insulation Inc,Energy efficiency,France,13900000,1127,1473,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-081,Lowther Wind Ltd,Wind power,France,103800000,15831,14743,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-082,Oakridge Motors AG,Electric vehicles,United States,169800000,5545,5625,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-083,Ironbridge Water Power Inc,Hydropower,Japan,60600000,4830,4874,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-084,Yarrow Water Power ASA,Hydropower,France,89200000,5476,6255,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-085,Calder Mobility AG,Electric vehicles,India,113300000,3328,2154,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-086,Oakridge Wind Ltd,Wind power,United States,88600000,41861,51660,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-087,Beacon Wind Ltd,Wind power,United States,48200000,23240,22940,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-088,Upland Wind ASA,Wind power,India,14900000,49017,50401,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-089,Beacon Motors plc,Electric vehicles,Netherlands,166900000,24955,26192,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-090,Kestrel Offshore Wind plc,Wind power,Norway,143200000,24378,23849,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-091,Lowther Grid Batteries Inc,Battery storage,Sweden,39400000,6635,6190,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-092,Upland Mobility AG,Electric vehicles,United States,16500000,6254,6391,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-093,Harbour Rail Inc,Rail transport,Germany,164300000,1216,1081,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-094,Northfield PV SA,Solar power,South Africa,83000000,22233,14813,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-095,Lowther Grid Batteries Ltd,Battery storage,India,172000000,7957,9334,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-096,Vale Resources Group,Critical minerals mining,Canada,102200000,4087,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2023–2024,A-097,Meridian Grid Batteries SA,Battery storage,Denmark,23000000,6562,6408,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-098,Redfern Efficiency AG,Energy efficiency,United Kingdom,99800000,7133,7018,Modelled,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-099,Cobalt Bay Renewables Inc,Wind power,India,110500000,31464,35783,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-100,Calder Hydro Group,Hydropower,Canada,14400000,25734,18041,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-101,Meridian Utilities plc,Water treatment,Brazil,40100000,1108,1407,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-102,Kestrel Water Power Holdings,Hydropower,United Kingdom,117300000,2962,2919,Modelled,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-103,Redfern EV ASA,Electric vehicles,Netherlands,55300000,23845,27375,Modelled,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-104,Kingsway Sun Energy SA,Solar power,Australia,159900000,21930,22022,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-105,Northfield Water Power Group,Hydropower,France,69200000,17360,17373,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-106,Oakridge Estates SA,Green buildings,United Kingdom,66700000,356,347,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-107,Oakridge Wind AG,Wind power,Japan,111000000,29352,23366,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-108,Calder Utilities plc,Water treatment,Canada,66700000,1144,886,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-109,Cobalt Bay Motors Ltd,Electric vehicles,Denmark,115400000,7814,9460,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-110,Kingsway Resources Group,Critical minerals mining,Chile,142100000,5306,5259,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-111,Halden Properties AG,Green buildings,Germany,135500000,332,327,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-112,Cobalt Bay Materials AG,Recycling,United Kingdom,111400000,6795,8845,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-113,Alder Resources SA,Critical minerals mining,France,179700000,6693,5942,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-114,Calder Solar ASA,Solar power,Spain,45100000,5526,7537,Modelled,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-115,Ironbridge Heat Pumps plc,Energy efficiency,United Kingdom,107800000,7244,9272,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-116,Yarrow Resources SA,Critical minerals mining,South Africa,56600000,8043,5529,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-117,Northfield EV Ltd,Electric vehicles,France,115300000,5787,6574,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-118,Westmoor Mining Holdings,Critical minerals mining,United States,74600000,11046,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2023–2024,A-119,Juniper Offshore Wind SA,Wind power,Sweden,76900000,30426,30890,Modelled,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-120,Fairhaven Grid Batteries Holdings,Battery storage,Japan,15900000,7414,7132,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-121,Vale Renewables Inc,Wind power,Germany,114200000,12816,11164,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-122,Cobalt Bay Water Ltd,Water treatment,Denmark,154600000,2806,2972,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-123,Oakridge Freight Rail AG,Rail transport,United Kingdom,107300000,10449,11768,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-124,Calder Properties Inc,Green buildings,Spain,68500000,2161,2065,Modelled,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-125,Dunmore Grid Batteries Inc,Battery storage,Canada,65300000,4630,6073,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-126,Upland Properties Ltd,Green buildings,Sweden,151400000,2384,2355,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-127,Ardent EV plc,Electric vehicles,Canada,84200000,6841,6779,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-128,Ardent Properties Inc,Green buildings,Japan,21000000,3486,3399,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-129,Lowther Storage Ltd,Battery storage,France,121000000,3433,3274,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-130,Fairhaven Water Power ASA,Hydropower,Denmark,74800000,24871,34347,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-131,Ironbridge Utilities Ltd,Water treatment,Australia,128199999,271,313,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-132,Vale Grid Batteries Group,Battery storage,United Kingdom,75800000,6355,6383,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-133,Northfield Water Power Holdings,Hydropower,Japan,130400000,17965,17233,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-134,Fairhaven Motors Group,Electric vehicles,Australia,124200000,24392,25201,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-135,Quarry Lane Efficiency ASA,Energy efficiency,United Kingdom,66099999,4455,4376,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-136,Greystone Freight Rail Group,Rail transport,Spain,12600000,11667,11359,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-137,Elm Point Storage Inc,Battery storage,United States,40200000,4175,3990,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-138,Ardent Freight Rail Group,Rail transport,France,28300000,10773,10559,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-139,Lowther Freight Rail Inc,Rail transport,Germany,76100000,12753,14952,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-140,Brightwater Motors Inc,Electric vehicles,Denmark,33200000,24128,26619,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-141,Oakridge Grid Batteries ASA,Battery storage,Sweden,176500000,6681,7808,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-142,Harbour Freight Rail plc,Rail transport,Japan,114900000,10023,9960,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-143,Yarrow Recycling Ltd,Recycling,Germany,173400000,2828,1915,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-144,Upland Insulation AG,Energy efficiency,Canada,28900000,2227,2270,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-145,Calder Estates AG,Green buildings,South Africa,91500000,4741,5417,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-146,Quarry Lane Heat Pumps Inc,Energy efficiency,United States,153900000,7843,6722,Modelled,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-147,Oakridge Minerals SA,Critical minerals mining,Canada,6500000,1221,1210,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-148,Yarrow Properties Ltd,Green buildings,Norway,61600000,700,428,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-149,Kestrel Mining SA,Critical minerals mining,South Africa,111600000,8279,9641,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-150,Meridian Materials ASA,Recycling,Brazil,134500000,1868,1865,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-151,Halden Insulation SA,Energy efficiency,Netherlands,36600000,1357,1371,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-152,Kestrel Offshore Wind Ltd,Wind power,Chile,44600000,29485,33095,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-153,Redfern Grid Batteries SA,Battery storage,United Kingdom,101300000,7881,7902,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-154,Solway Heat Pumps SA,Energy efficiency,Japan,28900000,6312,6297,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-155,Quarry Lane Motors Holdings,Electric vehicles,United States,160500000,11510,10760,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-156,Redfern Water SA,Water treatment,France,26500000,2512,3379,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-157,Kingsway Motors Group,Electric vehicles,Japan,166900000,4155,5837,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-158,Upland Minerals Inc,Critical minerals mining,United Kingdom,102000000,2631,2510,Modelled,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-159,Calder Water Power Holdings,Hydropower,South Africa,179000000,2693,3110,Modelled,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-160,Ardent Sun Energy Holdings,Solar power,Brazil,126300000,38799,31086,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-161,Halden Hydro Holdings,Hydropower,France,68200000,6752,8107,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-162,Greystone Recycling plc,Recycling,Denmark,111500000,6183,8306,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-163,Alder Storage Inc,Battery storage,Denmark,11000000,8936,7506,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-164,Oakridge Resources Group,Critical minerals mining,Spain,58200000,8335,8252,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-165,Ardent Offshore Wind SA,Wind power,Japan,141900000,44648,50929,Modelled,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-166,Meridian Mobility plc,Electric vehicles,United Kingdom,104500000,11970,13403,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-167,Pennine Materials Inc,Recycling,Chile,107100000,6480,4520,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-168,Ironbridge Mining Holdings,Critical minerals mining,Netherlands,35700000,4171,4146,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-169,Meridian Recycling Group,Recycling,Canada,118400000,6103,7299,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-170,Northfield Solar Holdings,Solar power,India,99000000,9963,9955,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-171,Oakridge Wind Group,Wind power,Australia,77500000,6643,6492,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-172,Vale Storage ASA,Battery storage,India,112400000,1259,1248,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-173,Dunmore Freight Rail SA,Rail transport,United Kingdom,124000000,5818,5892,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-174,Fairhaven Mobility Ltd,Electric vehicles,Sweden,101200000,16814,16790,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-175,Linden Properties SA,Green buildings,Netherlands,44900000,4951,5033,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-176,Meridian Properties Inc,Green buildings,Spain,163000000,3767,3876,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-177,Vale Water SA,Water treatment,South Africa,65200000,1981,2017,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-178,Lowther Insulation plc,Energy efficiency,Denmark,103700000,950,1054,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-179,Calder Efficiency plc,Energy efficiency,Denmark,62100000,3157,3925,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2023–2024,A-180,Calder Insulation plc,Energy efficiency,Norway,63000000,2619,2190,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2023–2024,A-181,Upland Insulation ASA,Energy efficiency,Spain,156100000,6349,7167,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-182,Lowther Wind ASA,Wind power,Sweden,133800000,10937,10787,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-183,Cobalt Bay Water Power plc,Hydropower,Canada,40200000,18388,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2023–2024,A-184,Fairhaven Minerals ASA,Critical minerals mining,Chile,24300000,1242,1260,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-185,Kestrel Estates plc,Green buildings,France,172500000,4246,5254,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2023–2024,A-186,Ardent EV Group,Electric vehicles,Spain,12600000,3120,3737,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-187,Greystone Recycling Group,Recycling,Australia,76800000,2583,2623,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-188,Ironbridge EV Ltd,Electric vehicles,Germany,116100000,22605,27716,Reported,Company performance,Output above forecast after new capacity came online.
+2023–2024,A-189,Linden Properties Holdings,Green buildings,Sweden,13700000,4570,4110,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2023–2024,A-190,Redfern Freight Rail plc,Rail transport,India,108700000,8142,8375,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-191,Harbour Grid Batteries plc,Battery storage,Japan,144500000,1390,1329,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2023–2024,A-192,Upland Solar plc,Solar power,United States,16500000,39978,40750,Modelled,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-193,Fairhaven Storage ASA,Battery storage,Australia,149800000,6052,5962,Reported,No material change,Actual figure within 3% of the estimate.
+2023–2024,A-194,Quarry Lane Mobility plc,Electric vehicles,United States,145600000,9881,6833,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-195,Fairhaven PV Ltd,Solar power,United Kingdom,124000000,8546,5636,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-196,Brightwater Grid Batteries Holdings,Battery storage,Japan,108400000,2929,3235,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2023–2024,A-197,Lowther EV Holdings,Electric vehicles,Denmark,172700000,4515,5448,Modelled,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-198,Kestrel Estates Inc,Green buildings,Denmark,146900000,3346,4662,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2023–2024,A-199,Meridian Utilities ASA,Water treatment,Brazil,155500000,769,728,Modelled,Company performance,Delayed project commissioning cut output against forecast.
+2023–2024,A-200,Harbour Rail SA,Rail transport,Japan,35800000,14929,17404,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-001,Halden Freight Rail plc,Rail transport,France,47200000,10235,10391,Modelled,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-002,Brightwater Materials plc,Recycling,Sweden,92300000,5663,4752,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-003,Ardent Sun Energy Group,Solar power,France,124900000,16621,19945,Modelled,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-004,Ardent Grid Batteries plc,Battery storage,Spain,83100000,3273,3651,Modelled,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-005,Cobalt Bay Storage Group,Battery storage,Germany,16800000,5311,7004,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-006,Calder Storage Inc,Battery storage,India,141300000,3587,4556,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-007,Yarrow Hydro Inc,Hydropower,Norway,133400000,8455,11518,Modelled,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-008,Alder Renewables SA,Wind power,Australia,18900000,39765,53410,Reported,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-009,Yarrow Renewables Ltd,Wind power,Germany,14300000,26090,32256,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-010,Linden Utilities Group,Water treatment,Chile,88700000,2510,2428,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-011,Alder Properties ASA,Green buildings,Canada,206000000,3861,4866,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-012,Harbour Storage SA,Battery storage,France,157400000,3254,3270,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-013,Pennine Utilities ASA,Water treatment,Brazil,100200000,588,570,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-014,Beacon Motors Ltd,Electric vehicles,India,154700000,15532,18843,Modelled,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-015,Greystone Water Power AG,Hydropower,South Africa,51200000,21529,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2024–2025,A-016,Calder Insulation Ltd,Energy efficiency,Chile,68300000,1238,1237,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-017,Elm Point Freight Rail Holdings,Rail transport,Brazil,87500000,2797,2774,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-018,Ironbridge Wind Inc,Wind power,South Africa,200900000,47635,40206,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-019,Ardent Mining Inc,Critical minerals mining,Brazil,113400000,11002,14112,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-020,Elm Point EV ASA,Electric vehicles,United Kingdom,12300000,14031,22189,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-021,Redfern Estates Ltd,Green buildings,South Africa,64300000,551,844,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-022,Linden Sun Energy AG,Solar power,Netherlands,47300000,29256,41982,Reported,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-023,Solway Heat Pumps Ltd,Energy efficiency,Norway,42600000,6874,7972,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-024,Solway Properties AG,Green buildings,India,52800000,4166,4875,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-025,Oakridge Materials ASA,Recycling,Japan,99900000,6334,6393,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-026,Halden Storage AG,Battery storage,Denmark,106700000,10277,12536,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-027,Dunmore Storage plc,Battery storage,South Africa,163700000,6480,8773,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-028,Kestrel Utilities Inc,Water treatment,United Kingdom,14100000,2182,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2024–2025,A-029,Tamar Water Power ASA,Hydropower,Denmark,178700000,4491,6097,Reported,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-030,Beacon Recycling Holdings,Recycling,Japan,32800000,3495,2212,Modelled,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-031,Cobalt Bay Properties plc,Green buildings,Sweden,77600000,3270,3981,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-032,Linden Offshore Wind AG,Wind power,Spain,156400000,29476,41286,Modelled,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-033,Beacon Rail Ltd,Rail transport,United Kingdom,136300000,8330,8205,Modelled,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-034,Halden Water ASA,Water treatment,United Kingdom,114200000,1513,1494,Modelled,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-035,Juniper Wind Group,Wind power,Denmark,12000000,50898,67640,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-036,Oakridge Minerals ASA,Critical minerals mining,South Africa,75700000,4197,3157,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-037,Brightwater Offshore Wind Holdings,Wind power,South Africa,160500000,12606,12357,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-038,Pennine Estates AG,Green buildings,Spain,45600000,3795,3781,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-039,Fairhaven Freight Rail Holdings,Rail transport,Norway,76800000,6137,6012,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-040,Northfield Recycling ASA,Recycling,Denmark,198400000,1635,1279,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-041,Lowther Recycling Inc,Recycling,France,76000000,1268,1485,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-042,Westmoor EV AG,Electric vehicles,Australia,122700000,24256,24897,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-043,Yarrow Grid Batteries SA,Battery storage,Sweden,29900000,4751,6313,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-044,Ironbridge Grid Batteries SA,Battery storage,Sweden,88500000,7739,9464,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-045,Vale Materials plc,Recycling,United Kingdom,76700000,2235,2686,Modelled,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-046,Vale EV SA,Electric vehicles,Australia,117800000,21333,17306,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-047,Harbour Properties ASA,Green buildings,France,53000000,2279,2744,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-048,Brightwater Storage Holdings,Battery storage,Sweden,59100000,5542,6458,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-049,Linden Freight Rail plc,Rail transport,South Africa,47600000,10822,13803,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-050,Redfern Resources Ltd,Critical minerals mining,Spain,141500000,9871,8479,Modelled,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-051,Harbour Insulation SA,Energy efficiency,South Africa,145300000,2153,2611,Reported,Company performance,"Higher utilisation than forecast across existing sites. The company restated two prior years at the same time, and the restated figures are still being checked by our data team before they can be used for trend analysis."
+2024–2025,A-052,Tamar Water Power Ltd,Hydropower,Japan,144400000,8888,11476,Reported,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-053,Solway Estates AG,Green buildings,Norway,76700000,3568,4962,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-054,Northfield Hydro Holdings,Hydropower,Denmark,145300000,4757,4857,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-055,Ironbridge Utilities ASA,Water treatment,Denmark,118600000,777,759,Modelled,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-056,Yarrow Recycling plc,Recycling,United Kingdom,157400000,1233,1262,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-057,Brightwater Resources AG,Critical minerals mining,India,243400000,4813,6602,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-058,Ironbridge Storage plc,Battery storage,United States,84700000,4850,4894,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-059,Pennine Storage ASA,Battery storage,United States,8800000,6896,8058,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-060,Tamar Recycling plc,Recycling,Australia,95500000,2437,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2024–2025,A-061,Dunmore Properties AG,Green buildings,,158100000,1465,2210,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-062,Westmoor Recycling Holdings,Recycling,Norway,74500000,4649,5815,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-063,Northfield Water AG,Water treatment,Denmark,142800000,384,553,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-064,Beacon Estates plc,Green buildings,Chile,136900000,4199,4539,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-065,Westmoor Resources Holdings,Critical minerals mining,Spain,35500000,1526,1338,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-066,Calder Recycling SA,Recycling,United States,16700000,4061,5579,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-067,Greystone Solar Holdings,Solar power,United Kingdom,160300000,33760,39695,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-068,Upland Offshore Wind SA,Wind power,United States,24300000,8817,8771,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-069,Westmoor Properties SA,Green buildings,United States,102400000,1676,1636,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-070,Kingsway Recycling Holdings,Recycling,Denmark,66800000,4667,6447,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-071,Brightwater Heat Pumps Holdings,Energy efficiency,Chile,28000000,2094,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2024–2025,A-072,Dunmore Wind Group,Wind power,France,208200000,38141,52237,Reported,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-073,Dunmore Grid Batteries Ltd,Battery storage,Denmark,129500000,1223,1532,Modelled,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-074,Dunmore Minerals AG,Critical minerals mining,United States,42900000,10732,14578,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-075,Upland Hydro Ltd,Hydropower,Japan,119200000,15109,19157,Reported,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-076,Kestrel Estates AG,Green buildings,India,99500000,1092,993,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-077,Solway Materials Group,Recycling,Sweden,18000000,3228,3900,Modelled,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-078,Quarry Lane Rail ASA,Rail transport,United Kingdom,138300000,4003,3711,Modelled,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-079,Yarrow Freight Rail Holdings,Rail transport,United Kingdom,234700000,3903,4767,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-080,Quarry Lane Insulation Inc,Energy efficiency,France,13700000,3579,2639,Modelled,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-081,Lowther Wind Ltd,Wind power,France,93600000,7101,8402,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-082,Oakridge Motors AG,Electric vehicles,United States,189900000,22931,28026,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-083,Ironbridge Water Power Inc,Hydropower,Japan,58500000,19350,25789,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-084,Yarrow Water Power ASA,Hydropower,France,104000000,22985,33215,Reported,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-085,Calder Mobility AG,Electric vehicles,India,178200000,18687,20925,Modelled,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-086,Oakridge Wind Ltd,Wind power,United States,78600000,55453,75639,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-087,Beacon Wind Ltd,Wind power,United States,53400000,26408,27098,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-088,Upland Wind ASA,Wind power,India,18600000,10170,13427,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-089,Beacon Motors plc,Electric vehicles,Netherlands,282000000,16152,9847,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-090,Kestrel Offshore Wind plc,Wind power,Norway,157000000,58999,73434,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-091,Lowther Grid Batteries Inc,Battery storage,Sweden,43500000,3164,2435,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-092,Upland Mobility AG,Electric vehicles,United States,18900000,6586,6232,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-093,Harbour Rail Inc,Rail transport,Germany,101200000,11016,13656,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-094,Northfield PV SA,Solar power,South Africa,123800000,37385,29384,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-095,Lowther Grid Batteries Ltd,Battery storage,India,172300000,2545,2388,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-096,Vale Resources Group,Critical minerals mining,Canada,95000000,9057,12846,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-097,Meridian Grid Batteries SA,Battery storage,Denmark,24000000,6884,6865,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-098,Redfern Efficiency AG,Energy efficiency,United Kingdom,62900000,8012,9019,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-099,Cobalt Bay Renewables Inc,Wind power,India,130800000,53371,72289,Modelled,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-100,Calder Hydro Group,Hydropower,Canada,15600000,26932,38341,Modelled,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-101,Meridian Utilities plc,Water treatment,Brazil,44500000,0,0,Reported,No material change,"Asset was idle all year for refurbishment, so both estimate and actual are zero."
+2024–2025,A-102,Kestrel Water Power Holdings,Hydropower,United Kingdom,112000000,22817,32285,Modelled,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-103,Redfern EV ASA,Electric vehicles,Netherlands,67500000,2219,1853,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-104,Kingsway Sun Energy SA,Solar power,Australia,145700000,11196,11780,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-105,Northfield Water Power Group,Hydropower,France,69600000,9754,9915,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-106,Oakridge Estates SA,Green buildings,United Kingdom,73000000,1702,1681,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-107,Oakridge Wind AG,Wind power,Japan,110400000,33205,47166,Modelled,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-108,Calder Utilities plc,Water treatment,Canada,72800000,1992,1937,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-109,Cobalt Bay Motors Ltd,Electric vehicles,Denmark,106000000,13901,16826,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-110,Kingsway Resources Group,Critical minerals mining,Chile,129200000,4456,5726,Modelled,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-111,Halden Properties AG,Green buildings,Germany,232900000,2428,1841,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-112,Cobalt Bay Materials AG,Recycling,United Kingdom,113200000,2907,2909,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-113,Alder Resources SA,Critical minerals mining,France,155200000,4742,4603,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-114,Calder Solar ASA,Solar power,Spain,46400000,44738,53507,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-115,Ironbridge Heat Pumps plc,Energy efficiency,United Kingdom,131100000,7641,7358,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-116,Yarrow Resources SA,Critical minerals mining,South Africa,90200000,3854,2693,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-117,Northfield EV Ltd,Electric vehicles,France,102700000,21016,21620,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-118,Westmoor Mining Holdings,Critical minerals mining,United States,87300000,11155,11425,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-119,Juniper Offshore Wind SA,Wind power,Sweden,77800000,23444,30758,Modelled,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-120,Fairhaven Grid Batteries Holdings,Battery storage,Japan,16700000,9460,10880,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-121,Vale Renewables Inc,Wind power,Germany,134400000,14810,15003,Modelled,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-122,Cobalt Bay Water Ltd,Water treatment,Denmark,229100000,716,835,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-123,Oakridge Freight Rail AG,Rail transport,United Kingdom,91900000,7268,7055,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-124,Calder Properties Inc,Green buildings,Spain,62400000,5482,5621,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-125,Dunmore Grid Batteries Inc,Battery storage,Canada,61300000,9812,9889,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-126,Upland Properties Ltd,Green buildings,Sweden,133600000,1073,1603,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-127,Ardent EV plc,Electric vehicles,Canada,74600000,18761,24301,Modelled,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-128,Ardent Properties Inc,Green buildings,Japan,19500000,1887,1894,Modelled,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-129,Lowther Storage Ltd,Battery storage,France,127900000,3287,2867,Modelled,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-130,Fairhaven Water Power ASA,Hydropower,Denmark,67700000,11987,16038,Modelled,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-131,Ironbridge Utilities Ltd,Water treatment,Australia,151100000,3030,3823,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-132,Vale Grid Batteries Group,Battery storage,United Kingdom,77100000,6938,6928,Modelled,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-133,Northfield Water Power Holdings,Hydropower,Japan,124000000,18478,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2024–2025,A-134,Fairhaven Motors Group,Electric vehicles,Australia,117500000,19405,24873,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-135,Quarry Lane Efficiency ASA,Energy efficiency,United Kingdom,78400000,3914,5440,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-136,Greystone Freight Rail Group,Rail transport,Spain,6600000,6408,5214,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-137,Elm Point Storage Inc,Battery storage,United States,39100000,1383,1401,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-138,Ardent Freight Rail Group,Rail transport,France,24700000,10653,10398,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-139,Lowther Freight Rail Inc,Rail transport,Germany,68100000,13403,19128,Reported,Company performance,Generation lower than forecast due to a weak resource year.
+2024–2025,A-140,Brightwater Motors Inc,Electric vehicles,Denmark,18400000,12396,17335,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-141,Oakridge Grid Batteries ASA,Battery storage,Sweden,197900000,8179,6321,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-142,Harbour Freight Rail plc,Rail transport,Japan,111000000,14811,21763,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-143,Yarrow Recycling Ltd,Recycling,Germany,187200000,6133,6291,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-144,Upland Insulation AG,Energy efficiency,Canada,24800000,6973,6897,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-145,Calder Estates AG,Green buildings,South Africa,133800000,1254,1435,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-146,Quarry Lane Heat Pumps Inc,Energy efficiency,United States,136600000,4939,6422,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-147,Oakridge Minerals SA,Critical minerals mining,Canada,6900000,10029,11957,Modelled,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-148,Yarrow Properties Ltd,Green buildings,Norway,35700000,2939,3948,Reported,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-149,Kestrel Mining SA,Critical minerals mining,South Africa,127000000,8073,11024,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-150,Meridian Materials ASA,Recycling,Brazil,134400000,5267,6911,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-151,Halden Insulation SA,Energy efficiency,Netherlands,37100000,2108,2587,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-152,Kestrel Offshore Wind Ltd,Wind power,Chile,53800000,34196,45914,Reported,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-153,Redfern Grid Batteries SA,Battery storage,United Kingdom,97200000,2411,3057,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-154,Solway Heat Pumps SA,Energy efficiency,Japan,35900000,5431,5393,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-155,Quarry Lane Motors Holdings,Electric vehicles,United States,193700000,11515,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2024–2025,A-156,Redfern Water SA,Water treatment,France,33000000,1894,2207,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-157,Kingsway Motors Group,Electric vehicles,Japan,204800000,11079,10389,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-158,Upland Minerals Inc,Critical minerals mining,United Kingdom,97200000,4426,6106,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-159,Calder Water Power Holdings,Hydropower,South Africa,210500000,22484,29832,Reported,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-160,Ardent Sun Energy Holdings,Solar power,Brazil,177100000,28688,39763,Modelled,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-161,Halden Hydro Holdings,Hydropower,France,80100000,12757,12498,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-162,Greystone Recycling plc,Recycling,Denmark,119700000,4094,4660,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-163,Alder Storage Inc,Battery storage,Denmark,9700000,3308,3052,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-164,Oakridge Resources Group,Critical minerals mining,Spain,69600000,11665,14513,Reported,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-165,Ardent Offshore Wind SA,Wind power,Japan,130600000,33838,46270,Reported,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-166,Meridian Mobility plc,Electric vehicles,United Kingdom,99700000,7489,9049,Modelled,Company performance,Output above forecast after new capacity came online.
+2024–2025,A-167,Pennine Materials Inc,Recycling,Chile,117400000,2111,2081,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-168,Ironbridge Mining Holdings,Critical minerals mining,Netherlands,33100000,979,955,Modelled,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-169,Meridian Recycling Group,Recycling,Canada,196200000,1906,1643,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-170,Northfield Solar Holdings,Solar power,India,91500000,12247,12411,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-171,Oakridge Wind Group,Wind power,Australia,85800000,37012,49453,Reported,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-172,Vale Storage ASA,Battery storage,India,81400000,6280,5493,Modelled,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-173,Dunmore Freight Rail SA,Rail transport,United Kingdom,73600000,14314,17350,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-174,Fairhaven Mobility Ltd,Electric vehicles,Sweden,160400000,8629,7052,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-175,Linden Properties SA,Green buildings,Netherlands,45200000,2911,2951,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-176,Meridian Properties Inc,Green buildings,Spain,95300000,4997,6971,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-177,Vale Water SA,Water treatment,South Africa,87400000,1111,732,Reported,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-178,Lowther Insulation plc,Energy efficiency,Denmark,73500000,7489,10250,Modelled,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-179,Calder Efficiency plc,Energy efficiency,Denmark,74900000,3695,3782,Modelled,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-180,Calder Insulation plc,Energy efficiency,Norway,92400000,2273,1367,Modelled,Holding change,"Position reduced during the period, lowering the attributed share."
+2024–2025,A-181,Upland Insulation ASA,Energy efficiency,Spain,185400000,2223,2159,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-182,Lowther Wind ASA,Wind power,Sweden,149600000,9783,12865,Reported,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-183,Cobalt Bay Water Power plc,Hydropower,Canada,36900000,5287,7514,Reported,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-184,Fairhaven Minerals ASA,Critical minerals mining,Chile,22200000,8425,10326,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-185,Kestrel Estates plc,Green buildings,France,185800000,2995,3324,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+2024–2025,A-186,Ardent EV Group,Electric vehicles,Spain,11800000,10604,11245,Reported,New disclosure,"Company published audited impact data, replacing our modelled figure."
+2024–2025,A-187,Greystone Recycling Group,Recycling,Australia,75600000,4734,4379,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-188,Ironbridge EV Ltd,Electric vehicles,Germany,103400000,21651,21149,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-189,Linden Properties Holdings,Green buildings,Sweden,12500000,494,,,Awaiting data,Company has not yet reported. Estimate shown; actual figure due next quarter.
+2024–2025,A-190,Redfern Freight Rail plc,Rail transport,India,123600000,4034,4033,Modelled,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-191,Harbour Grid Batteries plc,Battery storage,Japan,135800000,4841,6155,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-192,Upland Solar plc,Solar power,United States,19600000,28272,39541,Reported,Method change,Calculation method revised: baseline changed from regional to country-level factors. Not like-for-like with last period.
+2024–2025,A-193,Fairhaven Storage ASA,Battery storage,Australia,147000000,5296,6685,Reported,Company performance,Higher utilisation than forecast across existing sites.
+2024–2025,A-194,Quarry Lane Mobility plc,Electric vehicles,United States,173200000,18908,19122,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-195,Fairhaven PV Ltd,Solar power,United Kingdom,120400000,12767,17749,Reported,Method change,Calculation method revised: grid emission factors updated to the latest national averages. Not like-for-like with last period.
+2024–2025,A-196,Brightwater Grid Batteries Holdings,Battery storage,Japan,54500000,9890,13051,Modelled,Holding change,New investment added mid-period; estimate covered part of the year.
+2024–2025,A-197,Lowther EV Holdings,Electric vehicles,Denmark,105400000,18882,26091,Reported,Holding change,"Position increased during the period, raising the attributed share."
+2024–2025,A-198,Kestrel Estates Inc,Green buildings,Denmark,171100000,3704,4956,Reported,Company performance,Delayed project commissioning cut output against forecast.
+2024–2025,A-199,Meridian Utilities ASA,Water treatment,Brazil,138000000,804,827,Reported,No material change,Actual figure within 3% of the estimate.
+2024–2025,A-200,Harbour Rail SA,Rail transport,Japan,44000000,10020,13834,Reported,New disclosure,"Company reported avoided emissions for the first time, replacing our modelled figure."
+</script>
+
+<script>
+  // ============================ CONFIG ============================
+  // Map the CSV columns to the UI. This is the only part to change for new data.
+  const CONFIG = {
+    title: "Portfolio NP",
+    periodKey: "period",
+    idKey: "asset_id",
+    titleKey: "asset",
+    activityKey: "business_activity",
+    countryKey: "country",
+    valuationKey: "valuation_usd",
+    estimatedKey: "estimated_tco2e",
+    actualKey: "actual_tco2e",
+    sourceKey: "actual_source",        // Reported or Modelled; blank = not reported yet
+    causeKey: "variance_cause",
+    noteKey: "note",
+    methodCause: "Method change",      // cause that isn't like-for-like
+    causeVariants: { "Method change": "destructive", "Company performance": "default", "New disclosure": "secondary", "Holding change": "secondary", "No material change": "outline", "Awaiting data": "outline" },
+    topMovers: 5,
+  };
+
+  // ============================ HELPERS ============================
+  const H = {
+    isBlank: v => v === null || v === undefined || (typeof v === "string" && v.trim() === ""),
+    isNum: v => typeof v === "number" && Number.isFinite(v),
+    num: (v, dp = 0) => H.isNum(v) ? v.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp }) : "—",
+  };
+
+  // ============================ APP ============================
+  document.addEventListener("alpine:init", () => {
+    Alpine.data("app", () => ({
+      config: CONFIG,
+      rows: [],
+      parseError: "",
+      period: "",
+      groupBy: CONFIG.causeKey,
+      query: "",
+      filters: { cause: "", activity: "", source: "" },
+      sortKey: "_diff",
+      sortDir: -1,
+      limit: 20,
+      selected: null,
+      tableColumns: [
+        { key: CONFIG.titleKey, label: "Asset" },
+        { key: CONFIG.activityKey, label: "Business activity" },
+        { key: CONFIG.valuationKey, label: "Valuation", numeric: true },
+        { key: CONFIG.estimatedKey, label: "Estimated (tCO2e)", numeric: true },
+        { key: CONFIG.actualKey, label: "Actual (tCO2e)", numeric: true },
+        { key: "_diff", label: "Difference", numeric: true },
+        { key: CONFIG.causeKey, label: "Cause" },
+      ],
+
+      init() {
+        const csv = document.getElementById("data").textContent.trim();
+        if (!csv) return;
+        const out = Papa.parse(csv, { header: true, dynamicTyping: true, skipEmptyLines: true });
+        if (out.errors.length) console.warn("CSV parse warnings", out.errors);
+        const c = this.config, rows = out.data;
+        // Derived fields: difference, and the same asset in the previous period
+        const order = [...new Set(rows.map(r => String(r[c.periodKey])))].sort();
+        const byKey = new Map(rows.map(r => [r[c.periodKey] + "|" + r[c.idKey], r]));
+        rows.forEach(r => {
+          const e = r[c.estimatedKey], a = r[c.actualKey];
+          r._diff = H.isNum(e) && H.isNum(a) ? a - e : null;
+          r._diffPct = H.isNum(r._diff) && e ? r._diff / e : null;
+          const prevPeriod = order[order.indexOf(String(r[c.periodKey])) - 1];
+          r._prev = prevPeriod ? byKey.get(prevPeriod + "|" + r[c.idKey]) || null : null;
+          const pv = r._prev?.[c.valuationKey], v = r[c.valuationKey];
+          r._valuationChange = H.isNum(pv) && H.isNum(v) && pv ? (v - pv) / pv : null;
+        });
+        this.rows = rows;
+        this.period = order[order.length - 1] || "";
+        if (!rows.length) this.parseError = "The CSV has a header row but no data rows.";
+        this.$watch("period", () => { this.limit = 20; this.drawChart(); });
+        this.$watch("groupBy", () => this.drawChart());
+        this.$nextTick(() => this.drawChart());
+      },
+
+      get periods() { return [...new Set(this.rows.map(r => String(r[this.config.periodKey])))].sort(); },
+      get periodRows() { return this.rows.filter(r => String(r[this.config.periodKey]) === this.period); },
+
+      // Every figure on screen is worked out here from the rows of the selected period
+      get totals() {
+        const c = this.config, rows = this.periodRows;
+        const cmp = rows.filter(r => H.isNum(r._diff));
+        const sum = (list, k) => list.reduce((s, r) => s + r[k], 0);
+        const estimated = sum(cmp, c.estimatedKey), actual = sum(cmp, c.actualKey), diff = actual - estimated;
+        const lfl = cmp.filter(r => r[c.causeKey] !== c.methodCause);
+        const lflE = sum(lfl, c.estimatedKey), lflA = sum(lfl, c.actualKey);
+        const method = cmp.filter(r => r[c.causeKey] === c.methodCause);
+        const reported = rows.filter(r => r[c.sourceKey] === "Reported").length, modelled = rows.filter(r => r[c.sourceKey] === "Modelled").length;
+        return {
+          estimated: cmp.length ? estimated : null,
+          actual: cmp.length ? actual : null,
+          compared: cmp.length,
+          change: estimated ? diff / estimated : null,
+          likeForLike: lflE ? (lflA - lflE) / lflE : null,
+          methodShare: diff > 0 ? Math.max(0, sum(method, "_diff") / diff) : 0,
+          methodAssets: method.length,
+          reportedShare: reported + modelled ? reported / (reported + modelled) : null,
+          modelled,
+          awaiting: rows.length - cmp.length,
+        };
+      },
+
+      get topMovers() {
+        return this.periodRows.filter(r => H.isNum(r._diff)).sort((a, b) => Math.abs(b._diff) - Math.abs(a._diff)).slice(0, this.config.topMovers);
+      },
+
+      get breakdown() {
+        const m = {};
+        this.periodRows.filter(r => H.isNum(r._diff)).forEach(r => {
+          const k = H.isBlank(r[this.groupBy]) ? "Not set" : String(r[this.groupBy]);
+          m[k] = (m[k] || 0) + r._diff;
+        });
+        return Object.entries(m).map(([label, value]) => ({ label, value: Math.round(value) })).sort((a, b) => b.value - a.value);
+      },
+
+      get isFiltered() { return !!(this.query || this.filters.cause || this.filters.activity || this.filters.source); },
+
+      get filtered() {
+        const c = this.config, f = this.filters, q = this.query.trim().toLowerCase();
+        let out = this.periodRows.filter(r =>
+          (!f.cause || r[c.causeKey] === f.cause) &&
+          (!f.activity || r[c.activityKey] === f.activity) &&
+          (!f.source || r[c.sourceKey] === f.source) &&
+          (!q || [c.titleKey, c.countryKey, c.activityKey, c.noteKey, c.idKey].some(k => !H.isBlank(r[k]) && String(r[k]).toLowerCase().includes(q))));
+        const k = this.sortKey, d = this.sortDir;
+        return [...out].sort((a, b) => {
+          const x = a[k], y = b[k];
+          if (H.isBlank(x) && H.isBlank(y)) return 0;
+          if (H.isBlank(x)) return 1;            // blanks always last
+          if (H.isBlank(y)) return -1;
+          return (H.isNum(x) && H.isNum(y) ? x - y : String(x).localeCompare(String(y), "en-GB", { numeric: true })) * d;
+        });
+      },
+      get visible() { return this.filtered.slice(0, this.limit); },
+
+      uniqueValues(key) { return [...new Set(this.periodRows.map(r => r[key]).filter(v => !H.isBlank(v)).map(String))].sort(); },
+      sortBy(key) { this.sortDir = this.sortKey === key ? -this.sortDir : (key.startsWith("_") || this.tableColumns.find(c => c.key === key)?.numeric ? -1 : 1); this.sortKey = key; },
+      clearFilters() { this.query = ""; this.filters = { cause: "", activity: "", source: "" }; },
+      showCause(cause) {
+        this.clearFilters(); this.filters.cause = cause;
+        this.$nextTick(() => document.getElementById("f-cause")?.closest(".card")?.scrollIntoView({ behavior: "smooth" }));
+      },
+      isBlank: H.isBlank,
+      num: v => H.num(v),
+      fmt: v => H.isBlank(v) ? "—" : String(v),
+      diff: r => r._diff,
+      signed: v => H.isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + H.num(Math.abs(v)) : "—",
+      pct: v => H.isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + H.num(Math.abs(v) * 100, 1) + "%" : "—",
+      money: v => H.isNum(v) ? "$" + H.num(v / 1e6, 1) + "m" : "—",
+      causeVariant(v) { const x = this.config.causeVariants[v] || "secondary"; return x === "default" ? null : x; },
+
+      openRow(row) { this.selected = row; document.getElementById("row-sheet").showModal(); },
+
+      exportView() {
+        const c = this.config;
+        const out = this.filtered.map(r => Object.fromEntries(Object.keys(r).filter(k => !k.startsWith("_")).map(k => [k, r[k]]).concat([["difference_tco2e", r._diff]])));
+        const blob = new Blob([Papa.unparse(out)], { type: "text/csv" });
+        const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `avoided-emissions-${this.period}.csv` });
+        a.click(); URL.revokeObjectURL(a.href);
+        document.getElementById("toaster").toast({ category: "success", title: "CSV downloaded", description: `${out.length} assets from ${this.period}.` });
+      },
+
+      drawChart() {
+        const el = document.getElementById("cause-chart");
+        if (!el || !this.rows.length || !window.basecoat?.chart) return;
+        window.Chart?.getChart(el)?.destroy();
+        const data = this.breakdown;
+        const byCause = this.groupBy === this.config.causeKey;
+        window.basecoat.chart(el, {
+          type: "bar",
+          labelKey: "label",
+          data,
+          series: { value: { label: "Actual minus estimated (tCO2e)", color: "var(--chart-1)",
+            dataset: { backgroundColor: data.map(d => d.value < 0 ? "var(--destructive)" : (byCause && d.label === this.config.methodCause ? "var(--muted-foreground)" : "var(--chart-3)")) } } },
+          options: {
+            indexAxis: "y", maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { display: true, ticks: { display: true, color: "var(--muted-foreground)" }, grid: { display: false } }, x: { ticks: { color: "var(--muted-foreground)" } } },
+            onClick: (e, els) => {
+              if (!els.length) return;
+              const label = data[els[0].index].label;
+              this.clearFilters();
+              if (byCause) this.filters.cause = label; else this.filters.activity = label;
+            },
+          },
+        });
+      },
+    }));
+  });
+</script>
+</body>
+</html>
